@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأسرة النحوية العُمانية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8C96A;--teal:#1B6B77;--teal-dark:#0F3F47;--teal-light:#2A9DAF;--sand:#F5E6C8;--sand-dark:#E8D4A0;--dark:#0D1B2A;--cream:#FDF6E3;--red:#C0392B;--green:#27AE60;--xp:#9B59B6;--coin:#F39C12;--streak:#E74C3C}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--cream);min-height:100vh;overflow-x:hidden;direction:rtl}
+.geo-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 20%,rgba(27,107,119,.15) 0,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(201,168,76,.1) 0,transparent 50%),var(--dark)}
+.geo-bg::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 49px,rgba(201,168,76,.05) 50px),repeating-linear-gradient(90deg,transparent,transparent 49px,rgba(201,168,76,.05) 50px)}
+.geo-bg::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.screen{position:relative;z-index:1;min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;animation:fadeIn .5s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.arch-top{width:100%;max-width:700px;text-align:center;margin-bottom:10px}
+.arch-top::before{content:'❖';display:block;font-size:2rem;color:var(--gold);margin-bottom:5px}
+.ornament{color:var(--gold);font-size:1.5rem;letter-spacing:8px}
+.divider{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto}
+.title-main{font-family:'Amiri',serif;font-size:clamp(2.2rem,6vw,3.8rem);font-weight:700;color:var(--gold);text-align:center;line-height:1.3;text-shadow:0 0 40px rgba(201,168,76,.3);margin:15px 0}
+.title-oneline{white-space:nowrap;font-size:clamp(1.35rem,6.2vw,3.4rem)}
+.title-sub{font-size:clamp(.9rem,2.5vw,1.1rem);color:var(--sand);text-align:center;max-width:580px;line-height:1.9;opacity:.85;margin:10px 0 20px}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--dark);border:none;padding:13px 36px;border-radius:50px;font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 20px rgba(201,168,76,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.4)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{background:transparent;color:var(--gold);border:2px solid var(--gold);padding:10px 24px;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .25s}
+.btn-secondary:hover{background:rgba(201,168,76,.1);transform:translateY(-1px)}
+.btn-secondary:active{transform:scale(.97)}
+.btn-danger{background:rgba(192,57,43,.15);color:#FF9A9A;border:1px solid rgba(192,57,43,.4);padding:10px 24px;border-radius:50px;font-family:'Cairo',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .25s}
+.btn-danger:hover{background:rgba(192,57,43,.25)}
+.float-bar{position:fixed;bottom:18px;right:16px;z-index:200;display:flex;gap:8px}
+.float-btn{background:rgba(13,27,42,.88);border:1px solid rgba(201,168,76,.25);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:all .2s;backdrop-filter:blur(8px);color:var(--cream)}
+.float-btn:hover{border-color:var(--gold);transform:scale(1.1)}
+.float-btn:active{transform:scale(.95)}
+.hud{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:8px;align-items:center;background:rgba(13,27,42,.92);border:1px solid rgba(201,168,76,.2);border-radius:50px;padding:7px 16px;backdrop-filter:blur(12px);white-space:nowrap;font-size:.8rem}
+.hud-item{color:var(--sand)}.hud-item span{color:var(--gold);font-weight:700}.hud-sep{color:rgba(201,168,76,.3)}.hud-streak span{color:var(--streak)!important;font-weight:900!important}
+.ach-toast{position:fixed;top:72px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:300;background:linear-gradient(135deg,rgba(13,27,42,.97),rgba(15,63,71,.95));border:1px solid var(--gold);border-radius:16px;padding:14px 24px;text-align:center;opacity:0;transition:all .4s cubic-bezier(.175,.885,.32,1.275);pointer-events:none;min-width:220px}
+.ach-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.ach-badge{font-size:2rem;display:block;margin-bottom:4px}.ach-ttl{font-size:.7rem;color:var(--gold);letter-spacing:1px;font-weight:700}.ach-name{font-size:.9rem;color:var(--cream);font-weight:700}
+.lvlup-ov{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+.lvlup-ov.show{display:flex}
+.lvlup-box{background:linear-gradient(135deg,var(--teal-dark),rgba(13,27,42,.98));border:2px solid var(--gold);border-radius:24px;padding:32px 48px;text-align:center;animation:popIn .4s cubic-bezier(.175,.885,.32,1.275);box-shadow:0 0 60px rgba(201,168,76,.3);max-width:340px;width:90%}
+@keyframes popIn{0%{transform:scale(0);opacity:0}80%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+.overlay-bg{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.overlay-bg.show{display:flex}
+.overlay-panel{background:linear-gradient(135deg,var(--teal-dark),rgba(13,27,42,.98));border:1px solid rgba(201,168,76,.3);border-radius:22px;padding:24px;max-width:400px;width:92%;animation:popIn .3s ease;max-height:88vh;overflow-y:auto}
+.ovl-title{font-family:'Amiri',serif;font-size:1.35rem;color:var(--gold);margin-bottom:18px;text-align:center}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.set-row:last-child{border-bottom:none}
+.set-label{font-size:.88rem;color:var(--sand)}
+.toggle-wrap{position:relative;width:46px;height:24px;cursor:pointer}
+.toggle-wrap input{opacity:0;width:0;height:0;position:absolute}
+.toggle-slider{position:absolute;inset:0;background:rgba(255,255,255,.15);border-radius:24px;transition:.3s}
+.toggle-slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:var(--sand);border-radius:50%;transition:.3s}
+.toggle-wrap input:checked+.toggle-slider{background:var(--teal-light)}
+.toggle-wrap input:checked+.toggle-slider::before{transform:translateX(22px);background:var(--cream)}
+.seg-ctrl{display:flex;gap:4px;background:rgba(255,255,255,.07);border-radius:10px;padding:3px}
+.seg-opt{padding:5px 12px;border-radius:7px;font-family:'Cairo',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--sand);transition:all .2s}
+.seg-opt.active{background:var(--gold);color:var(--dark)}
+.seg-opt:hover:not(.active){background:rgba(201,168,76,.15)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-card{background:rgba(27,107,119,.2);border:1px solid rgba(42,157,175,.2);border-radius:12px;padding:12px;text-align:center}
+.stat-val{font-size:1.75rem;font-weight:700;line-height:1}.stat-lbl{font-size:.68rem;color:var(--sand);opacity:.7;margin-top:3px}
+.xp-row{margin-bottom:14px}.xp-row-lbl{display:flex;justify-content:space-between;font-size:.74rem;color:var(--sand);margin-bottom:4px;opacity:.65}
+.shop-bal{text-align:center;font-size:1.1rem;color:var(--coin);font-weight:700;margin-bottom:16px}
+.shop-item{display:flex;align-items:center;gap:12px;background:rgba(27,107,119,.15);border:1px solid rgba(42,157,175,.2);border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .25s;margin-bottom:8px;direction:rtl}
+.shop-item:hover:not(.si-dis){border-color:var(--gold);background:rgba(201,168,76,.1);transform:translateX(-2px)}
+.shop-item.si-dis{opacity:.4;cursor:not-allowed}
+.sh-emoji{font-size:1.8rem;min-width:36px;text-align:center}.sh-info{flex:1}.sh-name{font-size:.9rem;font-weight:700;color:var(--cream)}.sh-desc{font-size:.74rem;color:var(--sand);opacity:.7;margin-top:2px}.sh-price{font-size:.9rem;font-weight:700;color:var(--coin);white-space:nowrap}
+.family-grid{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:640px;margin:10px 0 20px}
+.fc{background:linear-gradient(135deg,rgba(27,107,119,.3),rgba(15,63,71,.5));border:1px solid rgba(201,168,76,.25);border-radius:16px;padding:12px 14px;text-align:center;min-width:105px;flex:1;transition:transform .3s,border-color .3s}
+.fc:hover{transform:translateY(-4px);border-color:var(--gold)}
+.fc-em{font-size:1.8rem;display:block;margin-bottom:4px}.fc-role{font-size:.82rem;color:var(--gold);font-weight:700;margin-bottom:2px}.fc-term{font-size:.72rem;color:var(--sand);opacity:.8}
+.fam-card{background:linear-gradient(135deg,rgba(27,107,119,.25),rgba(15,63,71,.4));border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:16px;max-width:600px;width:100%;margin-bottom:10px}
+.fam-card h3{color:var(--gold);font-family:'Amiri',serif;font-size:1.05rem;margin-bottom:10px;text-align:center;border-bottom:1px solid rgba(201,168,76,.15);padding-bottom:8px}
+.mem-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);direction:rtl}
+.mem-row:last-child{border-bottom:none}
+.mem-em{font-size:1.7rem;min-width:38px;text-align:center}.mem-title{font-size:.9rem;font-weight:700;color:var(--cream)}.mem-nah{font-size:.77rem;color:var(--gold);margin-top:1px}.mem-ex{font-size:.72rem;color:var(--sand);opacity:.68;font-family:'Amiri',serif;margin-top:2px}
+.prog-wrap{width:100%;max-width:600px;margin:0 auto 10px}
+.prog-lbl{display:flex;justify-content:space-between;font-size:.76rem;color:var(--sand);margin-bottom:4px;opacity:.7}
+.prog-track{height:6px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:10px;transition:width .5s ease}
+.xp-track{height:4px;background:rgba(155,89,182,.15);border-radius:10px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--xp),#D7BDE2);border-radius:10px;transition:width .6s ease}
+.gov-banner{background:linear-gradient(135deg,var(--teal-dark),var(--teal));border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:14px 22px;text-align:center;max-width:600px;width:100%;margin-bottom:12px;position:relative;overflow:hidden}
+.gov-banner::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(201,168,76,.15),transparent);border-radius:50%}
+.gov-emoji{font-size:2.2rem;display:block;margin-bottom:4px}.gov-name{font-family:'Amiri',serif;font-size:1.4rem;color:var(--gold);font-weight:700}.gov-fact{font-size:.8rem;color:var(--sand);opacity:.8;margin-top:4px}.gov-intro{font-size:.82rem;color:var(--sand-dark);font-style:italic;margin-top:8px;padding-top:8px;border-top:1px solid rgba(201,168,76,.15);line-height:1.7}
+.timer-wrap{width:100%;max-width:600px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.timer-track{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.timer-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:10px;transition:width 1s linear}
+.timer-fill.warn{background:linear-gradient(90deg,#E67E22,var(--red))}
+.timer-num{font-size:1.1rem;font-weight:700;color:var(--gold);min-width:32px;text-align:center}
+.timer-num.warn{color:var(--red);animation:blink .5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.q-meta{display:flex;gap:6px;justify-content:center;margin-bottom:6px;flex-wrap:wrap;align-items:center}
+.diff-badge{font-size:.65rem;padding:2px 9px;border-radius:20px;font-weight:700}
+.d-easy{background:rgba(39,174,96,.2);color:#6BDB9A;border:1px solid rgba(39,174,96,.3)}
+.d-med{background:rgba(243,156,18,.2);color:#F8D675;border:1px solid rgba(243,156,18,.3)}
+.d-hard{background:rgba(192,57,43,.2);color:#FF9A9A;border:1px solid rgba(192,57,43,.3)}
+.xp-badge{font-size:.65rem;padding:2px 9px;border-radius:20px;font-weight:700;background:rgba(155,89,182,.2);color:#D7BDE2;border:1px solid rgba(155,89,182,.3)}
+.q-counter{font-size:.72rem;color:var(--sand);opacity:.6}
+.sentence-box{background:rgba(245,230,200,.06);border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:18px 20px;max-width:600px;width:100%;text-align:center;margin-bottom:14px}
+.sentence-q{font-size:.83rem;color:var(--sand-dark);margin-bottom:10px;opacity:.7}
+.sentence-words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;direction:rtl}
+.word-hl{font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold);background:rgba(201,168,76,.15);border:2px solid var(--gold);border-radius:12px;padding:7px 18px;display:inline-block;box-shadow:0 0 18px rgba(201,168,76,.25);transition:all .4s;animation:pulseGlow 2s ease-in-out infinite}
+.word-hl.w-correct{background:rgba(39,174,96,.2);border-color:var(--green);color:#6BDB9A;animation:none;box-shadow:0 0 18px rgba(39,174,96,.3)}
+.word-hl.w-wrong{background:rgba(192,57,43,.2);border-color:var(--red);color:#FF8A8A;animation:none;box-shadow:0 0 18px rgba(192,57,43,.3)}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 18px rgba(201,168,76,.25)}50%{box-shadow:0 0 30px rgba(201,168,76,.5)}}
+.word-plain{font-family:'Amiri',serif;font-size:1.5rem;color:rgba(253,246,227,.45);padding:7px 8px;display:inline-block}
+.roles-lbl{font-size:.83rem;color:var(--sand);text-align:center;margin-bottom:8px;opacity:.7}
+.roles-grid{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:600px;width:100%;margin-bottom:14px}
+.role-btn{flex:1;min-width:96px;max-width:130px;background:rgba(15,63,71,.4);border:2px solid rgba(42,157,175,.25);border-radius:13px;padding:9px 5px;cursor:pointer;transition:all .22s;text-align:center;font-family:'Cairo',sans-serif}
+.role-btn:hover:not(.active):not(:disabled){border-color:var(--teal-light);background:rgba(42,157,175,.15);transform:translateY(-2px)}
+.role-btn.active{border-color:var(--gold);background:rgba(201,168,76,.15)}
+.role-btn:disabled{opacity:.5;cursor:default;transform:none}
+.role-btn .re{font-size:1.25rem;display:block;margin-bottom:2px}
+.role-btn .rn{font-size:.74rem;color:var(--gold);font-weight:700}
+.role-btn .rt{font-size:.62rem;color:var(--sand);opacity:.7}
+.role-btn.r-correct{border-color:var(--green)!important;background:rgba(39,174,96,.2)!important}
+.role-btn.r-correct .rn,.role-btn.r-correct .rt{color:#6BDB9A}
+.role-btn.r-wrong{border-color:var(--red)!important;background:rgba(192,57,43,.2)!important}
+.role-btn.r-wrong .rn,.role-btn.r-wrong .rt{color:#FF8A8A}
+.fb-box{max-width:600px;width:100%;border-radius:14px;padding:12px 18px;text-align:center;font-size:.88rem;margin-bottom:12px;display:none}
+.fb-box.fb-correct{background:rgba(39,174,96,.15);border:1px solid rgba(39,174,96,.4);color:#6BDB9A;display:block}
+.fb-box.fb-wrong{background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.4);color:#FF9A9A;display:block}
+.fb-box.fb-hint{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);color:var(--sand-dark);display:block}
+.fb-box.fb-practice{background:rgba(155,89,182,.12);border:1px solid rgba(155,89,182,.3);color:#D7BDE2;display:block}
+.fb-icon{font-size:1.4rem;display:block;margin-bottom:3px}
+.fb-rule{font-size:.76rem;margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.1);opacity:.8;font-style:italic}
+.fb-xp{font-size:.76rem;color:#D7BDE2;margin-top:3px;font-weight:700}
+.action-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px;max-width:600px;width:100%}
+.map-title{font-family:'Amiri',serif;font-size:1.35rem;color:var(--gold);text-align:center;margin-bottom:6px}
+.map-layout{display:flex;gap:14px;align-items:flex-start;width:100%;max-width:700px}
+.map-right{flex:1;min-width:0;max-height:510px;overflow-y:auto;padding-left:2px}
+.oman-wrap{background:linear-gradient(135deg,rgba(15,63,71,.5),rgba(13,27,42,.7));border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;min-width:182px}
+.oman-title{font-size:.75rem;color:var(--gold);font-weight:700;margin-bottom:8px;letter-spacing:1px;text-align:center}
+.oman-svg{width:166px;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.gov-marker{cursor:pointer;transition:all .3s}
+.gov-marker circle{transition:all .3s}
+.gov-marker.s-locked circle.dot{fill:#334;stroke:#556}
+.gov-marker.s-open circle.dot{fill:var(--teal);stroke:var(--teal-light)}
+.gov-marker.s-open circle.pulse{fill:none;stroke:var(--teal-light);stroke-width:10;animation:mapPulse 2s ease-in-out infinite;opacity:.6}
+.gov-marker.s-done circle.dot{fill:var(--gold);stroke:var(--gold-light)}
+@keyframes mapPulse{0%,100%{r:50;opacity:.5}50%{r:90;opacity:0}}
+.path-done{stroke:var(--gold);stroke-width:10;opacity:.8}
+.path-lock{stroke:rgba(255,255,255,.15);stroke-width:6;stroke-dasharray:28 18}
+.j-stop{display:flex;align-items:center;gap:12px;background:rgba(27,107,119,.15);border:1px solid rgba(42,157,175,.2);border-radius:13px;padding:12px 16px;cursor:pointer;transition:all .28s;direction:rtl;margin-bottom:7px}
+.j-stop:hover{background:rgba(27,107,119,.3);border-color:var(--gold);transform:translateX(-3px)}
+.j-stop.j-locked{opacity:.42;cursor:not-allowed}.j-stop.j-locked:hover{transform:none;border-color:rgba(42,157,175,.2);background:rgba(27,107,119,.15)}
+.j-stop.j-done{border-color:rgba(39,174,96,.4)}
+.j-emoji{font-size:1.7rem}.j-info{flex:1}.j-name{font-family:'Amiri',serif;font-size:1rem;color:var(--cream);font-weight:700}.j-sub{font-size:.73rem;color:var(--sand);opacity:.62;margin-top:1px}.j-meta{font-size:.63rem;color:var(--teal-light);opacity:.8;margin-top:2px}
+.end-ring{width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dark),var(--teal));border:4px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto;box-shadow:0 0 40px rgba(201,168,76,.3)}
+.end-num{font-family:'Amiri',serif;font-size:2.8rem;color:var(--gold);line-height:1}.end-lbl{font-size:.72rem;color:var(--sand);opacity:.7}
+.badges-grid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0;max-width:480px}
+.badge-item{text-align:center;animation:fadeIn .5s ease both}
+.badge-item .bi-em{font-size:2rem;display:block}.badge-item .bi-name{font-size:.68rem;color:var(--sand);opacity:.7}.badge-item .bi-type{font-size:.58rem;opacity:.55}
+.level-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(155,89,182,.2);border:1px solid rgba(155,89,182,.4);border-radius:20px;padding:4px 12px;font-size:.78rem;color:#D7BDE2;font-weight:700;margin:6px auto}
+.badge-earned{animation:popIn .5s cubic-bezier(.175,.885,.32,1.275);display:inline-block;font-size:3rem;filter:drop-shadow(0 0 20px rgba(201,168,76,.6))}
+.scrollable{overflow-y:auto;max-height:85vh;width:100%;display:flex;flex-direction:column;align-items:center;padding:72px 14px 20px}
+.float-anim{animation:floatAnim 4s ease-in-out infinite}
+@keyframes floatAnim{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes coinPop{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-40px) scale(1.3);opacity:0}}
+.coin-pop{animation:coinPop .7s ease forwards;position:fixed;font-size:1.1rem;pointer-events:none;z-index:600}
+@media(max-width:560px){.map-layout{flex-direction:column;align-items:center}.oman-wrap{width:100%;max-width:300px}.oman-svg{width:130px}.family-grid{gap:5px}.fc{min-width:84px;padding:9px 10px}.roles-grid{gap:5px}.role-btn{min-width:78px}.hud{font-size:.72rem;padding:6px 12px;gap:5px}.stats-grid{grid-template-columns:1fr}.action-row{gap:6px}.btn-primary{padding:11px 24px;font-size:.95rem}}
+</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+
+<!-- Float Bar -->
+<div class="float-bar">
+  <div class="float-btn" id="btn-sound" onclick="Audio.toggle()">🔊</div>
+  <div class="float-btn" onclick="UI.openStats()">📊</div>
+  <div class="float-btn" onclick="UI.openSettings()">⚙️</div>
+</div>
+
+<!-- HUD -->
+<div class="hud" id="hud" style="display:none">
+  <div class="hud-item">🌍 <span id="hud-gov">-</span></div>
+  <div class="hud-sep">|</div>
+  <div class="hud-item">⭐ <span id="hud-score">0</span></div>
+  <div class="hud-sep">|</div>
+  <div class="hud-item hud-streak">🔥 <span id="hud-streak">0</span></div>
+  <div class="hud-sep">|</div>
+  <div class="hud-item">🪙 <span id="hud-coins">0</span></div>
+</div>
+
+<!-- Achievement Toast -->
+<div class="ach-toast" id="ach-toast">
+  <span class="ach-badge" id="ach-badge">🏅</span>
+  <div class="ach-ttl">🎉 إنجاز جديد!</div>
+  <div class="ach-name" id="ach-name"></div>
+</div>
+
+<!-- Level-Up Overlay -->
+<div class="lvlup-ov" id="lvlup-ov">
+  <div class="lvlup-box">
+    <span style="font-size:3.5rem;display:block;margin-bottom:10px">⭐</span>
+    <div style="font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);margin-bottom:6px" id="lvlup-title">ترقٍّ جديد!</div>
+    <div style="font-size:.9rem;color:var(--sand);opacity:.8" id="lvlup-sub"></div>
+    <button class="btn-primary" style="margin-top:18px" onclick="document.getElementById('lvlup-ov').classList.remove('show')">رائع! ✨</button>
+  </div>
+</div>
+
+<!-- Settings Overlay -->
+<div class="overlay-bg" id="settings-ov" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="overlay-panel">
+    <div class="ovl-title">⚙️ الإعدادات</div>
+    <div class="set-row">
+      <span class="set-label">🔊 الصوت</span>
+      <label class="toggle-wrap"><input type="checkbox" id="set-sound" onchange="Settings.setSound(this.checked)"><span class="toggle-slider"></span></label>
+    </div>
+    <div class="set-row">
+      <span class="set-label">✨ الرسوم المتحركة</span>
+      <label class="toggle-wrap"><input type="checkbox" id="set-anim" onchange="Settings.setAnim(this.checked)"><span class="toggle-slider"></span></label>
+    </div>
+    <div class="set-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+      <span class="set-label">🎮 وضع اللعب</span>
+      <div class="seg-ctrl" id="seg-mode">
+        <button class="seg-opt" data-mode="normal"   onclick="Settings.setMode('normal')">عادي 🎯</button>
+        <button class="seg-opt" data-mode="timed"    onclick="Settings.setMode('timed')">⏱️ وقت</button>
+        <button class="seg-opt" data-mode="practice" onclick="Settings.setMode('practice')">📚 تدريب</button>
+      </div>
+    </div>
+    <div class="set-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+      <span class="set-label">📝 أسئلة لكل محافظة</span>
+      <div class="seg-ctrl" id="seg-qcount">
+        <button class="seg-opt" data-q="5" onclick="Settings.setQCount(5)">٥</button>
+        <button class="seg-opt" data-q="7" onclick="Settings.setQCount(7)">٧</button>
+        <button class="seg-opt" data-q="10" onclick="Settings.setQCount(10)">١٠</button>
+      </div>
+    </div>
+    <div class="set-row" style="justify-content:center;padding-top:14px">
+      <button class="btn-danger" onclick="Settings.confirmReset()">🗑️ حذف التقدُّم والبدء من جديد</button>
+    </div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn-primary" onclick="UI.closeSettings()">✓ إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Overlay -->
+<div class="overlay-bg" id="stats-ov" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="overlay-panel">
+    <div class="ovl-title">📊 إحصائياتك</div>
+    <div class="stats-grid" id="stats-grid"></div>
+    <div class="xp-row">
+      <div class="xp-row-lbl"><span id="st-lvl-name">طالب مبتدئ</span><span id="st-xp-txt">0 / 100 XP</span></div>
+      <div class="xp-track"><div class="xp-fill" id="st-xp-fill" style="width:0%"></div></div>
+    </div>
+    <div style="text-align:center"><button class="btn-secondary" onclick="document.getElementById('stats-ov').classList.remove('show')">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- Shop Overlay -->
+<div class="overlay-bg" id="shop-ov" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="overlay-panel">
+    <div class="ovl-title">🏪 متجر العملات</div>
+    <div class="shop-bal">رصيدك: 🪙 <span id="shop-bal">0</span></div>
+    <div id="shop-items"></div>
+    <div style="text-align:center;margin-top:10px"><button class="btn-secondary" onclick="document.getElementById('shop-ov').classList.remove('show')">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- SCREEN: Welcome -->
+<div class="screen active" id="screen-welcome">
+  <div class="arch-top float-anim"><div class="ornament">— ✦ —</div></div>
+  <div class="title-main title-oneline">الأُسرة النَّحويَّة العُمانيَّة</div>
+  <div class="divider"></div>
+  <p class="title-sub">رحلةٌ ممتعة عبر محافظات سلطنة عُمان<br>تعلَّم الإعراب مع الأسرة النَّحوية بأسلوبٍ شائق!</p>
+  <div class="family-grid">
+    <div class="fc"><span class="fc-em">👨</span><div class="fc-role">الزَّوج</div><div class="fc-term">المسند إليه</div></div>
+    <div class="fc"><span class="fc-em">👩</span><div class="fc-role">الزَّوجة</div><div class="fc-term">المسند</div></div>
+    <div class="fc"><span class="fc-em">👶</span><div class="fc-role">الأبناء</div><div class="fc-term">الفضلات</div></div>
+    <div class="fc"><span class="fc-em">🎪</span><div class="fc-role">الضّيوف</div><div class="fc-term">التَّوابع</div></div>
+    <div class="fc"><span class="fc-em">🔧</span><div class="fc-role">الخَدَم</div><div class="fc-term">الحروف</div></div>
+  </div>
+  <div id="welcome-status" style="font-size:.8rem;color:var(--sand);opacity:.7;text-align:center;margin-bottom:14px"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+    <button class="btn-primary" id="btn-welcome-main" onclick="Audio.nav();goTo('screen-map')">ابدأ الرِّحلة 🚀</button>
+    <button class="btn-secondary" onclick="Audio.nav();goTo('screen-family')">📖 الأسرة</button>
+  </div>
+</div>
+
+<!-- SCREEN: Family -->
+<div class="screen" id="screen-family">
+  <div class="scrollable">
+    <div class="arch-top"><div class="ornament">— ✦ —</div></div>
+    <div class="title-main" style="font-size:1.7rem;margin-bottom:6px">تعرَّف إلى الأُسرة</div>
+    <p style="font-size:.82rem;color:var(--sand);opacity:.7;text-align:center;margin-bottom:14px">كلُّ فردٍ يمثِّل عُنصرًا في الجملة</p>
+    <div class="fam-card">
+      <h3>🏠 أفراد الأسرة النَّحوية</h3>
+      <div class="mem-row"><div class="mem-em">👨</div><div><div class="mem-title">الزَّوج = المسند إليه</div><div class="mem-nah">المبتدأ • الفاعل • نائب الفاعل</div><div class="mem-ex">مثال: (الطَّالبُ مجتهدٌ) — الطَّالبُ هو الزَّوج</div></div></div>
+      <div class="mem-row"><div class="mem-em">👩</div><div><div class="mem-title">الزَّوجة = المسند</div><div class="mem-nah">الخبر • الفعل</div><div class="mem-ex">مثال: (الطَّالبُ مجتهدٌ) — مجتهدٌ هو الزَّوجة</div></div></div>
+      <div class="mem-row"><div class="mem-em">👶</div><div><div class="mem-title">الأبناء = الفضلات</div><div class="mem-nah">المفعول به • المفعول معه • المفعول له • المفعول فيه • الحال • التَّمييز • الاستثناء • المُنادى</div><div class="mem-ex">مثال: (قرأتُ الكتابَ) — الكتابَ هو الابن</div></div></div>
+      <div class="mem-row"><div class="mem-em">🎪</div><div><div class="mem-title">الضّيوف = التَّوابع</div><div class="mem-nah">النَّعت • التَّوكيد • البدل • العطف</div><div class="mem-ex">مثال: (الكتابُ المفيدُ غنيمةٌ) — المفيدُ هو الضَّيف</div></div></div>
+      <div class="mem-row"><div class="mem-em">🔧</div><div><div class="mem-title">الخَدَم = الحروف</div><div class="mem-nah">حروف الجرِّ • حروف العطف • حروف النَّصب</div><div class="mem-ex">مثال: (جلستُ في البيتِ) — في هو الخادم</div></div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn-secondary" onclick="Audio.nav();goTo('screen-welcome')">← عودة</button>
+      <button class="btn-primary"   onclick="Audio.nav();goTo('screen-map')">🗺️ الخريطة</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: Map -->
+<div class="screen" id="screen-map">
+  <div class="scrollable">
+    <div class="map-title">🗺️ رحلة عبر محافظات سلطنة عُمان</div>
+    <p style="text-align:center;font-size:.8rem;color:var(--sand);opacity:.62;margin-bottom:14px">اختر محافظةً وأجِب على أسئلتها لتحصل على شارتها الذَّهبية</p>
+    <div class="map-layout">
+      <div class="oman-wrap">
+        <div class="oman-title">🌍 خريطة التَّقدُّم</div>
+        <svg class="oman-svg" viewBox="-656 0 1178 1520" xmlns="http://www.w3.org/2000/svg" id="oman-svg">
+                    <!-- Real Oman silhouette (from original) -->
+          <path d="M0 0 C3 1 3 1 5 3 C5.99 3 6.98 3 8 3 C8 3.99 8 4.98 8 6 C9.32 6.33 10.64 6.66 12 7 C14.00382009 7.65509503 16.00458132 8.31974363 18 9 C17.505 7.515 17.505 7.515 17 6 C18.65 5.67 20.3 5.34 22 5 C22.495 7.97 22.495 7.97 23 11 C21.63875 11.226875 20.2775 11.45375 18.875 11.6875 C14.20049008 12.69920278 11.45141138 14.63708635 8 18 C8.66 19.32 9.32 20.64 10 22 C14 23.33333333 14 23.33333333 18 22 C18.66 22.99 19.32 23.98 20 25 C17.375 29.875 17.375 29.875 14 31 C14 30.01 14 29.02 14 28 C13.34 28 12.68 28 12 28 C13.16833044 32.67332176 14.39009468 33.13058808 18 36 C18 36.99 18 37.98 18 39 C14.37 38.67 10.74 38.34 7 38 C6.505 36.02 6.505 36.02 6 34 C4.02 34.495 4.02 34.495 2 35 C1.505 33.02 1.505 33.02 1 31 C-1.10415891 32.68622853 -1.10415891 32.68622853 -3 35 C-3 36.65 -3 38.3 -3 40 C-1.68 39.34 -0.36 38.68 1 38 C2 39 2 39 2 46 C6.95 46 11.9 46 17 46 C16 50 16 50 13.71484375 51.703125 C12.79832031 52.21359375 11.88179687 52.7240625 10.9375 53.25 C10.01839844 53.77078125 9.09929688 54.2915625 8.15234375 54.828125 C7.44207031 55.21484375 6.73179687 55.6015625 6 56 C7.32 56.66 8.64 57.32 10 58 C9.125 62.75 9.125 62.75 8 65 C10.71604715 67.87420123 10.71604715 67.87420123 14 70 C13.505 71.98 13.505 71.98 13 74 C10.36 73.67 7.72 73.34 5 73 C5.2475 74.175625 5.495 75.35125 5.75 76.5625 C6.04780379 81.84851719 4.79148442 83.61338162 2 88 C1.71125 89.134375 1.4225 90.26875 1.125 91.4375 C-0.4098787 96.29794921 -2.66591335 99.13245949 -6 103 C-7.98 103.495 -7.98 103.495 -10 104 C-12.24814648 107.86709473 -12.21378346 111.4177186 -12.125 115.8125 C-12.09792969 117.55466797 -12.09792969 117.55466797 -12.0703125 119.33203125 C-12.04710937 120.21246094 -12.02390625 121.09289062 -12 122 C-16.23411259 123.81150178 -19.35054884 124.60270663 -24 124 C-25.625 121.625 -25.625 121.625 -27 119 C-29.55183404 117.79549696 -29.55183404 117.79549696 -32 117 C-33.36011539 114.27976922 -33.2062431 112.0338119 -33.25 109 C-33.27578125 107.9275 -33.3015625 106.855 -33.328125 105.75 C-33.21984375 104.8425 -33.1115625 103.935 -33 103 C-31.515 102.01 -31.515 102.01 -30 101 C-30.76456452 96.98878879 -30.76456452 96.98878879 -33 94 C-33.48314281 88.68542913 -33.32238501 87.42984668 -30 83 C-29.37825036 80.3064569 -29.37825036 80.3064569 -29.19921875 77.3515625 C-29.10962891 76.26359375 -29.02003906 75.175625 -28.92773438 74.0546875 C-28.84845703 72.92289062 -28.76917969 71.79109375 -28.6875 70.625 C-28.53958008 68.93890625 -28.53958008 68.93890625 -28.38867188 67.21875 C-27.92676688 61.16027512 -28.00422221 57.98733336 -30 52 C-36.435 52.495 -36.435 52.495 -43 53 C-42.12944582 44.72973533 -38.17790892 39.28707824 -33.47265625 32.55078125 C-31.54761477 29.78638518 -29.80053655 27.04011845 -28.125 24.125 C-26 21 -26 21 -22 20 C-21.34 22.31 -20.68 24.62 -20 27 C-18.3603125 26.443125 -18.3603125 26.443125 -16.6875 25.875 C-14.8621875 25.441875 -14.8621875 25.441875 -13 25 C-12.01 25.66 -11.02 26.32 -10 27 C-10 27.66 -10 28.32 -10 29 C-6.5590137 28.59517808 -3.5209907 28.21808913 -0.3125 26.875 C2 26 2 26 6 27 C6 26.34 6 25.68 6 25 C0.71910976 24.69533326 -0.577168 24.682876 -5 28 C-5.99 28 -6.98 28 -8 28 C-8.07596612 23.5179988 -8.09082885 19.36331541 -7 15 C-4.69 16.32 -2.38 17.64 0 19 C-2.71604715 16.12579877 -2.71604715 16.12579877 -6 14 C-6 13.01 -6 12.02 -6 11 C-4.68 10.67 -3.36 10.34 -2 10 C-1.34 6.7 -0.68 3.4 0 0 Z M-10 168 C-9.01 169.32 -8.02 170.64 -7 172 C-3.91222828 173.28008262 -3.91222828 173.28008262 -1 174 C-1.1328125 176.796875 -1.1328125 176.796875 -2 180 C-4.6171875 181.828125 -4.6171875 181.828125 -7.875 183.25 C-11.1274947 184.70774461 -14.02930556 186.01953704 -17 188 C-20.1875 187.625 -20.1875 187.625 -23 187 C-24 183 -24 183 -22 179 C-21.01 178.01 -20.02 177.02 -19 176 C-19 174.989375 -19 173.97875 -19 172.9375 C-19 171.968125 -19 170.99875 -19 170 C-15.52957297 167.68638198 -14.08165827 167.48979272 -10 168 Z M-14 177 C-14 177.99 -14 178.98 -14 180 C-13.34 180 -12.68 180 -12 180 C-12.33 179.01 -12.66 178.02 -13 177 C-13.33 177 -13.66 177 -14 177 Z M-61 224.3125 C-60.154375 224.39113281 -59.30875 224.46976563 -58.4375 224.55078125 C-56 225 -56 225 -52 227 C-50.953125 229.93359375 -50.953125 229.93359375 -50.25 233.4375 C-50.00765625 234.59121094 -49.7653125 235.74492187 -49.515625 236.93359375 C-49 240 -49 240 -49 243 C-49.721875 242.67 -50.44375 242.34 -51.1875 242 C-54.28768083 240.72082528 -54.28768083 240.72082528 -59 241 C-58.26215961 244.15028787 -58.26215961 244.15028787 -55.63671875 245.8046875 C-52.59103197 248.34050375 -51.45387374 250.54302084 -49.8125 254.125 C-47.8962517 258.40384395 -47.8962517 258.40384395 -45 262 C-41.08461782 262.66698254 -41.08461782 262.66698254 -37 262 C-34.13252241 258.81391379 -32.93609641 255.82873839 -31.4375 251.8125 C-29 248 -29 248 -26.65234375 247.140625 C-25.27755859 246.85445312 -25.27755859 246.85445312 -23.875 246.5625 C-16.97030153 245.09617963 -12.20291031 241.67913914 -8 236 C-7.11883429 232.56345373 -7.09808224 229.58000178 -7 226 C-2.78370866 223.89185433 -0.60209225 223.82299645 4 224 C4.24492188 224.86238281 4.48984375 225.72476563 4.7421875 226.61328125 C7.41395462 235.33798285 10.88036573 243.07933315 15.43310547 250.94848633 C17.81906032 255.20305456 19.35764086 259.04488868 20.41015625 263.8203125 C21.95440877 270.59553197 24.90825946 276.17115208 28.3125 282.1875 C28.86873047 283.20263672 29.42496094 284.21777344 29.99804688 285.26367188 C36.91634258 297.80745729 36.91634258 297.80745729 46.625 308.1875 C56.89095486 317.2915122 67.53787452 328.30050605 72.68359375 341.23046875 C75.03257669 346.58678679 78.49996709 350.35933229 82.5625 354.5 C83.27849365 355.24338623 83.9944873 355.98677246 84.73217773 356.75268555 C90.15571884 362.31021644 95.83831185 367.27519386 102 372 C103.21816406 372.99902344 104.43632813 373.99804688 105.69140625 375.02734375 C107.00259168 376.10157774 108.31378953 377.17579657 109.625 378.25 C110.81351563 379.22453125 112.00203125 380.1990625 113.2265625 381.203125 C120.29422191 386.44168 127.68158522 389.91948923 135.9375 392.875 C136.87190918 393.21378174 137.80631836 393.55256348 138.76904297 393.90161133 C147.32147836 396.9190838 156.01608849 399.29803818 164.81616211 401.47802734 C171.27942379 403.11307108 177.25160122 405.24118802 183.37011719 407.88745117 C192.38515709 411.70118463 201.00467972 412.29416434 210.6875 411.6171875 C215.01755614 412.11759493 216.17481455 413.79431819 219 417 C225.16595368 420.36324746 229.42282424 422.14187675 236.3984375 421.95703125 C238.32623047 421.92512695 238.32623047 421.92512695 240.29296875 421.89257812 C242.97553428 421.83995363 245.65789461 421.7752139 248.33984375 421.69726562 C257.29545557 421.57720529 264.61999764 422.86833566 273 426 C274.258125 426.433125 275.51625 426.86625 276.8125 427.3125 C279.74910308 428.86717222 281.49563435 430.30885426 283.875 432.5625 C290.01022686 438.14426109 297.30660069 438.33789957 305.26953125 438.203125 C309.32703004 437.9012796 313.06740465 437.03150042 317 436 C317.33 434.68 317.66 433.36 318 432 C332.76709002 432.63537924 332.76709002 432.63537924 337 436 C337.928125 437.9490625 337.928125 437.9490625 338.875 439.9375 C341.49378934 444.94400903 343.89359336 445.85860367 349 448 C349.66 448.66 350.32 449.32 351 450 C351.99 449.67 352.98 449.34 354 449 C354.33 449.66 354.66 450.32 355 451 C356.65 450.67 358.3 450.34 360 450 C364.59113545 456.00673554 365.47141062 462.00322307 366.875 469.296875 C367.24625 470.51890625 367.6175 471.7409375 368 473 C369.32 473.66 370.64 474.32 372 475 C372.78375 475.804375 373.5675 476.60875 374.375 477.4375 C376.86221725 480.13899232 376.86221725 480.13899232 380.125 481.5 C384.71774855 483.89621663 385.7233996 487.40991914 387.875 492 C389.89513607 495.80260908 391.81497509 498.15930211 395 501 C396 502 396 502 396.5 506.5 C397.58309837 512.39407018 400.57793434 514.95840813 404.921875 518.8515625 C407 521 407 521 408.1875 525 C410.80497328 530.77649277 415.18118968 532.70393923 420.5546875 535.82421875 C431.96181978 543.02804265 435.91165172 554.72090587 440 567 C440 567.66 440 568.32 440 569 C441.0828125 569.37125 441.0828125 569.37125 442.1875 569.75 C447.79122029 572.24054235 450.57300452 575.50336963 453.375 580.875 C458.13086219 589.2947131 464.5327324 593.52444687 472.7421875 598.2890625 C475 600 475 600 476 604 C480.34569702 603.04139036 484.68252915 602.07936771 489 601 C491.70960619 602.24375366 494.37368472 603.58884552 497 605 C498.299375 605.474375 499.59875 605.94875 500.9375 606.4375 C501.948125 606.953125 502.95875 607.46875 504 608 C504.8125 610.625 504.8125 610.625 505 613 C505.66 613.33 506.32 613.66 507 614 C506.34 612.35 505.68 610.7 505 609 C511.19906048 606.6905461 511.19906048 606.6905461 514.75 608.0625 C519.717773 612.34030453 521.20717578 617.62746663 522 624 C521.94090378 628.31296241 521.46634837 632.53453875 520.9375 636.8125 C520.82728516 637.91142578 520.71707031 639.01035156 520.60351562 640.14257812 C519.41448652 650.28218813 516.35612949 659.60343937 510.125 667.8125 C509.44179687 668.71742188 508.75859375 669.62234375 508.0546875 670.5546875 C506.22893479 672.72754149 504.36611136 674.55752124 502.25 676.4375 C495.60267556 683.72399026 494.5755684 693.54658958 493 703 C492 705 492 705 489.3125 706 C485.22489711 708.46798665 484.02372959 710.90349769 481.765625 715.015625 C479.75221862 718.41881632 477.41109878 721.42951536 475 724.5625 C470.35602081 730.94538373 468.07562247 737.0654861 465.69921875 744.53515625 C462.20445125 753.71795912 456.52993247 762.03884037 450.8515625 770.01953125 C448.77532766 773.02502287 448.77532766 773.02502287 447.9765625 777.0546875 C444.98749844 783.02100115 440.41955922 783.90583127 434.375 786.125 C422.23268043 791.05554906 413.38783706 796.95757613 404 806 C402.69144043 807.24475098 402.69144043 807.24475098 401.35644531 808.51464844 C388.32079024 820.85616176 388.32079024 820.85616176 377.47705078 835.07519531 C376 837 376 837 373 838 C372.27544365 839.64232772 371.62225605 841.31624835 371 843 C370.34 844.051875 369.68 845.10375 369 846.1875 C367.18818026 849.64128138 366.71794782 851.35234227 366.25 855.0625 C365.74618889 858.14601062 365.44291765 859.57317124 363.171875 861.76171875 C362.45515625 862.25285156 361.7384375 862.74398437 361 863.25 C356.54457168 866.31310697 356.5671478 867.19408007 355 872 C351.5 874.1875 351.5 874.1875 348 876 C345.66608797 878.78114056 345.66608797 878.78114056 346.375 881.6875 C346.58125 882.450625 346.7875 883.21375 347 884 C348.32 883.34 349.64 882.68 351 882 C352.32 881.67 353.64 881.34 355 881 C354.44855089 885.08072342 354.08669204 885.91330796 351 889 C347 890 347 890 345 890 C344.62875 891.051875 344.2575 892.10375 343.875 893.1875 C342 897 342 897 339.0625 899.3125 C334.89405668 902.97052169 333.71164274 906.82652127 332 912 C329 921 329 921 327.4375 924.375 C326.12201785 927.69230281 325.64657133 930.2518765 325.1875 933.75 C324.73046875 936.6171875 324.73046875 936.6171875 324 939 C321 940.875 321 940.875 318 942 C316.71745356 944.53770003 316.71745356 944.53770003 316 947 C312.72786751 948.63606625 309.59856107 948.1611296 306 948 C304.31422289 947.38325228 302.64551962 946.71727778 301 946 C295.42775514 944.73835965 291.45277534 945.37373367 286 947 C286 946.01 286 945.02 286 944 C285.28972656 943.86722656 284.57945312 943.73445312 283.84765625 943.59765625 C282.92855469 943.42105469 282.00945313 943.24445312 281.0625 943.0625 C280.14597656 942.88847656 279.22945312 942.71445312 278.28515625 942.53515625 C276 942 276 942 275 941 C274.86431681 937.33655389 274.83538574 934.49384279 276 931 C276.66 931 277.32 931 278 931 C278.33 932.32 278.66 933.64 279 935 C278.9175 933.700625 278.835 932.40125 278.75 931.0625 C278.71636306 925.6974076 280.80724021 921.86518579 283 917 C283.33666855 912.62348187 283.33666855 912.62348187 283 909 C276.29592892 909.41900444 271.9829661 910.71901859 266 914 C264.72125 914.45375 263.4425 914.9075 262.125 915.375 C258.81310354 916.71834857 258.81310354 916.71834857 257.5625 919.75 C256.96080775 923.22644412 256.96244817 926.47847301 257 930 C256.02417969 930.45890625 255.04835938 930.9178125 254.04296875 931.390625 C252.77066406 932.00421875 251.49835937 932.6178125 250.1875 933.25 C248.92292969 933.85328125 247.65835938 934.4565625 246.35546875 935.078125 C242.66356701 936.89858994 242.66356701 936.89858994 240 941 C240.17295995 943.53176909 240.17295995 943.53176909 241 946 C242 950 242 950 241 953 C238.1640625 954.71875 238.1640625 954.71875 234.625 956.5 C226.53240193 960.59115823 223.19828214 964.99136216 220.0625 973.5625 C219.81917378 976.2439934 219.81917378 976.2439934 221.5 979.375 C224.12929601 985.72913203 221.70935647 991.16440419 219.7421875 997.421875 C218.86471992 1000.30202386 218.86471992 1000.30202386 218.1875 1004.5625 C215.66710097 1017.42661663 210.78769415 1028.26677453 203.07421875 1038.828125 C201.14351735 1041.78053468 200.24208024 1043.52614854 200 1047 C200.96593722 1050.12072025 202.17663931 1052.26495897 204 1055 C204.23046875 1057.375 204.23046875 1057.375 204.1875 1060 C204.18105469 1060.86625 204.17460938 1061.7325 204.16796875 1062.625 C204 1065 204 1065 203 1068 C202.44527639 1073.87726157 203.66968638 1076.83459577 206.9375 1081.6875 C211.38126167 1088.35706117 212.41376836 1092.93151691 212 1101 C211.52421078 1102.70074931 211.00215746 1104.38915438 210.4375 1106.0625 C208.33713089 1112.5336372 209.16326279 1117.07550442 211.875 1123.3125 C213.85148656 1127.11108762 213.85148656 1127.11108762 217 1130 C218 1134 218 1134 217.25 1138.1875 C216.99831946 1143.03235048 217.15169514 1143.8856192 219.5 1147.75 C222 1152 222 1152 221.75 1154.625 C220.73124031 1157.85107236 219.79068061 1159.04652358 217 1161 C212.25 1161.75 212.25 1161.75 208 1162 C207.67 1162.99 207.34 1163.98 207 1165 C202.68138986 1167.15930507 201.36758729 1167.13154099 196.71875 1166.73046875 C179.332419 1165.54636423 163.29059595 1166.26316079 146.125 1169.0625 C145.21790283 1169.20626068 144.31080566 1169.35002136 143.3762207 1169.49813843 C126.17790236 1172.26966683 109.47874258 1176.71335139 93.375 1183.4375 C92.45259521 1183.81801514 91.53019043 1184.19853027 90.57983398 1184.59057617 C84.08508585 1187.34947362 78.54262935 1190.62483655 73 1195 C66.43589744 1199 66.43589744 1199 64 1199 C63.74404053 1199.74709229 63.48808105 1200.49418457 63.22436523 1201.26391602 C61.9374184 1204.13985086 60.68252084 1205.62841201 58.41015625 1207.77734375 C57.35731445 1208.79538086 57.35731445 1208.79538086 56.28320312 1209.83398438 C54.80674354 1211.23253053 53.33018159 1212.63096863 51.85351562 1214.02929688 C46.84274678 1218.87472413 43.14007468 1222.50172458 42.84765625 1229.8046875 C42.95400391 1231.81949219 42.95400391 1231.81949219 43.0625 1233.875 C43.20275496 1240.58894418 42.20245907 1244.06603172 39 1250 C38.66701794 1252.32527807 38.40411817 1254.66101054 38.1875 1257 C37.38371432 1264.59046663 34.82177675 1270.48851237 31.36328125 1277.24609375 C29.76046625 1281.65957574 30.22691717 1284.42914779 31 1289 C28.31157127 1294.50487787 22.44861984 1296.76929327 17 1299 C16.34 1299 15.68 1299 15 1299 C14.79503906 1299.87527344 14.59007812 1300.75054688 14.37890625 1301.65234375 C12.65208733 1305.84464918 10.3962168 1307.66443336 6.9375 1310.5625 C2.55102544 1314.02932791 2.55102544 1314.02932791 0.12890625 1318.83984375 C0.08636719 1319.55269531 0.04382813 1320.26554687 0 1321 C-4.73697172 1321.06579127 -9.23612524 1321.09699997 -13.9375 1320.5 C-20.54962531 1319.68619996 -26.73935625 1319.46808382 -33.25 1321 C-37.61312453 1321.91855253 -40.95924981 1322.00881061 -45.375 1321.875 C-51.35925542 1321.77336929 -55.73329489 1322.4984745 -61.14453125 1325.02734375 C-68.82037297 1327.64196015 -77.67121622 1327.20541784 -85.7019043 1327.59570312 C-100.37404334 1328.33576899 -114.22591052 1329.39567163 -128.24609375 1334.0859375 C-131.15233997 1335.05056391 -133.97281919 1335.5675456 -137 1336 C-137.391875 1337.32 -137.78375 1338.64 -138.1875 1340 C-139.78547386 1344.82421492 -142.21084895 1348.74654465 -145 1353 C-145.42539062 1353.95390625 -145.85078125 1354.9078125 -146.2890625 1355.890625 C-148.32526896 1359.59112807 -150.70488377 1361.78370734 -153.875 1364.5625 C-164.22519074 1373.28040681 -164.22519074 1373.28040681 -168.375 1385.75 C-167.84069502 1390.38064313 -165.37779068 1391.69021165 -161.875 1394.5625 C-158.17571027 1397.69885434 -158.17571027 1397.69885434 -157.69140625 1401.28515625 C-157.37621986 1408.07599031 -158.48531589 1411.6044662 -162.59765625 1416.984375 C-164.39753221 1419.57138335 -164.83992046 1421.87844892 -165 1425 C-164.34 1425 -163.68 1425 -163 1425 C-163.1875 1427.3125 -163.1875 1427.3125 -164 1430 C-168.03448276 1433 -168.03448276 1433 -171 1433 C-171.165 1434.4025 -171.33 1435.805 -171.5 1437.25 C-173 1442 -173 1442 -176.875 1444.1875 C-178.916875 1445.0846875 -178.916875 1445.0846875 -181 1446 C-183.23084477 1448.88788641 -183.23084477 1448.88788641 -185 1452 C-188.8980058 1456.33111755 -193.17585145 1459.75877519 -198 1463 C-199.65 1463 -201.3 1463 -203 1463 C-204.32 1463.99 -205.64 1464.98 -207 1466 C-209.99309293 1466.69702164 -212.99318901 1467.36475824 -216 1468 C-216.99 1468.66 -217.98 1469.32 -219 1470 C-222.33613382 1470.73654902 -225.64050753 1471.40252396 -229 1472 C-230.11375 1472.226875 -231.2275 1472.45375 -232.375 1472.6875 C-235 1473 -235 1473 -239 1472 C-239.969375 1471.855625 -240.93875 1471.71125 -241.9375 1471.5625 C-244.99019462 1471.00180099 -247.31485928 1470.56633209 -250 1469 C-250.20625 1468.030625 -250.4125 1467.06125 -250.625 1466.0625 C-251.82217224 1462.45140992 -251.82217224 1462.45140992 -256.625 1461.125 C-263.54339124 1459.563079 -274.48134065 1457.74067033 -281 1461 C-284.51868342 1460.82161301 -288.01159821 1460.48153778 -291.51953125 1460.15625 C-294.70851772 1460.01308562 -296.92348597 1460.30204458 -300 1461 C-303.01745292 1461.36266101 -306.03901652 1461.69162878 -309.0625 1462 C-309.93430908 1462.08975098 -310.80611816 1462.17950195 -311.7043457 1462.27197266 C-316.28571714 1462.72095773 -320.84385888 1463.06293267 -325.4453125 1463.2109375 C-326.32437256 1463.24058594 -327.20343262 1463.27023437 -328.10913086 1463.30078125 C-330.55539591 1463.37119736 -333.0023389 1463.41677724 -335.44921875 1463.4609375 C-340.75821097 1464.08981383 -344.21589093 1465.67959154 -349 1468 C-349.66 1468 -350.32 1468 -351 1468 C-350.9175 1469.0725 -350.835 1470.145 -350.75 1471.25 C-351 1475 -351 1475 -352.50390625 1477.1328125 C-355.94709367 1479.70846756 -358.95268588 1480.00012965 -363.1875 1480.625 C-365.45753906 1480.98271484 -365.45753906 1480.98271484 -367.7734375 1481.34765625 C-369.86558594 1481.67056641 -369.86558594 1481.67056641 -372 1482 C-376.68380602 1482.87898197 -380.69598615 1483.84799307 -385 1486 C-386.8871875 1486.309375 -386.8871875 1486.309375 -388.8125 1486.625 C-394.34916301 1488.44300875 -396.5343708 1491.49557755 -400 1496 C-404.16457296 1500.97061934 -409.07595824 1502.68641687 -415.39428711 1503.36401367 C-419.42863415 1503.60223716 -423.46178838 1503.77811531 -427.5 1503.9375 C-438.87424105 1504.52602048 -449.15522646 1505.38114622 -460 1509 C-461.5159375 1509.46792969 -463.031875 1509.93585938 -464.59375 1510.41796875 C-472.78065536 1512.99004238 -480.4215007 1515.97392225 -488 1520 C-488.66 1520 -489.32 1520 -490 1520 C-493.48828126 1512.28906248 -493.48828126 1512.28906248 -494.6105957 1509.80812073 C-496.70083216 1505.18754831 -498.79114646 1500.56701112 -500.8815918 1495.9465332 C-504.91611537 1487.02888896 -508.95022378 1478.1110586 -512.98152161 1469.19195557 C-514.68326015 1465.42698964 -516.38536514 1461.66218943 -518.0874939 1457.8973999 C-518.89515113 1456.11073921 -519.70263003 1454.32399789 -520.50991821 1452.53717041 C-520.89570038 1451.6833075 -521.28148254 1450.82944458 -521.67895508 1449.94970703 C-522.24245415 1448.70182152 -522.24245415 1448.70182152 -522.81733704 1447.4287262 C-523.54479874 1445.82195744 -524.27492699 1444.21639276 -525.00798035 1442.61216736 C-526.61425539 1439.0948968 -528.17867572 1435.57119398 -529.66601562 1432.00170898 C-530.16423828 1430.82809814 -530.66246094 1429.6544873 -531.17578125 1428.4453125 C-531.58610596 1427.43871582 -531.99643066 1426.43211914 -532.41918945 1425.39501953 C-534.48301479 1422.26820463 -536.32870998 1421.70706941 -539.875 1420.6875 C-541.57518381 1420.40413603 -543.28341787 1420.15577525 -545 1420 C-545.10401123 1419.15518066 -545.20802246 1418.31036133 -545.31518555 1417.43994141 C-546.07516604 1413.622428 -547.35953399 1410.50993761 -548.95703125 1406.9609375 C-549.56861084 1405.59090576 -550.18019043 1404.22087402 -550.81030273 1402.80932617 C-551.47102783 1401.34599854 -552.13175293 1399.8826709 -552.8125 1398.375 C-554.19838169 1395.27610672 -555.57932554 1392.1750175 -556.9609375 1389.07421875 C-557.30767014 1388.29788589 -557.65440277 1387.52155304 -558.01164246 1386.72169495 C-561.0533635 1379.904849 -564.01190282 1373.05481558 -566.9375 1366.1875 C-571.38811855 1355.75834933 -575.87035943 1345.34343847 -580.375 1334.9375 C-581.74756287 1331.76569726 -583.11990421 1328.5937987 -584.4921875 1325.421875 C-584.84984695 1324.59518311 -585.20750641 1323.76849121 -585.57600403 1322.91674805 C-599.12458355 1291.59709514 -612.6338851 1260.26059546 -626.05249023 1228.88500977 C-630.57419094 1218.31419502 -635.10308396 1207.74688814 -639.67652893 1197.19833374 C-641.66914781 1192.60161428 -643.6563712 1188.00257129 -645.64328003 1183.40338135 C-646.58424853 1181.22975523 -647.52800558 1179.05733403 -648.47463989 1176.88616943 C-649.77258602 1173.90883333 -651.0611407 1170.92760153 -652.34765625 1167.9453125 C-652.73590576 1167.06176086 -653.12415527 1166.17820923 -653.52416992 1165.2678833 C-654.40936969 1163.20326367 -655.21379666 1161.10430919 -656 1159 C-654.47345295 1155.94690589 -651.89057861 1155.75779786 -648.81842041 1154.71684265 C-647.9321698 1154.42485489 -647.04591919 1154.13286713 -646.1328125 1153.83203125 C-645.20885681 1153.5208284 -644.28490112 1153.20962555 -643.33294678 1152.88899231 C-641.32376205 1152.21303073 -639.31345424 1151.5404005 -637.30218506 1150.8706665 C-631.88920007 1149.0678633 -626.48431563 1147.24102305 -621.078125 1145.41796875 C-619.41950943 1144.85982483 -619.41950943 1144.85982483 -617.72738647 1144.29040527 C-608.275867 1141.10588502 -598.85678487 1137.83376371 -589.44696045 1134.52841187 C-571.36782222 1128.17803895 -553.23722072 1121.98759726 -535.08660889 1115.8447876 C-520.19773367 1110.8042649 -505.33286753 1105.70299112 -490.5 1100.5 C-474.5335629 1094.89938162 -458.52721222 1089.42417605 -442.5 1084 C-425.47319661 1078.23741492 -408.4740064 1072.40546041 -391.51074219 1066.45849609 C-377.53357904 1061.55995761 -363.52588762 1056.75713913 -349.5 1052 C-334.4748001 1046.90379635 -319.47349934 1041.74618198 -304.5 1036.5 C-287.18250466 1030.43277644 -269.82586426 1024.48645332 -252.44824219 1018.59375 C-244.07672061 1015.7541985 -235.70774433 1012.91061099 -227.36328125 1009.9921875 C-226.13359619 1009.56212402 -224.90391113 1009.13206055 -223.63696289 1008.68896484 C-221.46148576 1007.92528189 -219.28736854 1007.15770771 -217.11499023 1006.38525391 C-210.32504676 1004 -210.32504676 1004 -207 1004 C-206.76474609 1002.81212891 -206.52949219 1001.62425781 -206.28710938 1000.40039062 C-204.78361032 993.65792189 -202.56100721 987.15068329 -200.40625 980.59375 C-199.94774155 979.18628006 -199.48923309 977.77881012 -199.01683044 976.32868958 C-198.02974984 973.29927255 -197.04091636 970.27042621 -196.05050659 967.24209595 C-193.41069669 959.16845607 -190.78504184 951.09022089 -188.16015625 943.01171875 C-187.76301517 941.79004533 -187.76301517 941.79004533 -187.35785103 940.54369164 C-182.4664154 925.49297787 -177.67669883 910.41175728 -172.9375 895.3125 C-166.40270989 874.50513423 -159.73270227 853.74414682 -153 833 C-145.33145844 809.36952505 -137.7473813 785.71498772 -130.30517578 762.01220703 C-129.59155293 759.73988323 -128.87784954 757.46758473 -128.1640625 755.1953125 C-127.81803986 754.09365753 -127.47201721 752.99200256 -127.11550903 751.85696411 C-124.70612189 744.20204099 -122.25025177 736.56303113 -119.7734375 728.9296875 C-119.10724473 726.86854683 -118.4412248 724.80735029 -117.77539062 722.74609375 C-116.54773977 718.94564325 -115.30779129 715.14952675 -114.06054688 711.35546875 C-113.51638137 709.6720513 -112.97272959 707.98846768 -112.4296875 706.3046875 C-111.95772949 704.86077637 -111.48577148 703.41686523 -110.99951172 701.92919922 C-109.59978891 696.42672268 -109.241994 692.62480816 -111.66015625 687.44140625 C-112.45292969 686.16136719 -113.24570312 684.88132812 -114.0625 683.5625 C-114.72644775 682.47666626 -114.72644775 682.47666626 -115.40380859 681.36889648 C-116.91929254 678.90191947 -118.45850371 676.45079808 -120 674 C-121.1477777 672.15664976 -122.2948886 670.31288421 -123.44140625 668.46875 C-125.95512413 664.43347338 -128.47896708 660.40471732 -131.0078125 656.37890625 C-135.04456128 649.94329423 -139.02641181 643.47474228 -143 637 C-147.6250439 629.46825231 -152.262906 621.94524431 -156.953125 614.45385742 C-158.22430233 612.4174223 -159.48747402 610.37596582 -160.7421875 608.3293457 C-163.39368523 604.02459057 -166.03553608 599.84573757 -169.1953125 595.89453125 C-177.90529854 584.38230736 -176.45635859 574.22725649 -175.23730469 560.55322266 C-174.92659214 555.90084573 -175.03556262 551.3049428 -175.16381836 546.6472168 C-175.64362899 528.08139968 -170.86697598 515.67210496 -161 500 C-155.26739029 490.16364986 -152.53211623 480.03353051 -150.40625 468.88671875 C-149.20387918 463.29411239 -147.59632137 460.23791591 -143.5625 456.125 C-138.25198445 450.70259353 -136.7084285 445.265317 -135 438 C-133.48925143 431.65103134 -131.52901492 427.19890842 -127.75 421.8125 C-123.57848288 415.37950107 -123.43957376 410.70987461 -124.3046875 403.21484375 C-124.91240316 399.76180981 -124.91240316 399.76180981 -127 396 C-128.340625 395.236875 -129.68125 394.47375 -131.0625 393.6875 C-135 391 -135 391 -135.74609375 387.33203125 C-135.82988281 386.23246094 -135.91367187 385.13289062 -136 384 C-135.10539063 383.76925781 -134.21078125 383.53851563 -133.2890625 383.30078125 C-127.45628971 381.72754936 -121.96287928 380.18161011 -116.625 377.3125 C-107.99905679 372.77692341 -97.55468612 373.35500403 -88 374 C-87.34 374.66 -86.68 375.32 -86 376 C-80.46127257 375.65689299 -75.62244317 373.95762221 -70.4375 372.0625 C-65.64027167 370.3207766 -60.85110145 368.58637915 -56 367 C-56.29003906 366.27554688 -56.58007812 365.55109375 -56.87890625 364.8046875 C-57.57604548 363.06062491 -58.27164276 361.31594414 -58.96484375 359.5703125 C-59.63660578 357.88146498 -60.31544522 356.1954215 -61 354.51171875 C-61.86451286 352.34030559 -62.65786613 350.1408131 -63.4375 347.9375 C-64.69745301 344.84360548 -64.69745301 344.84360548 -67.375 343.9375 C-70.36625438 344.00872034 -72.23843439 344.88222344 -75 346 C-81.00328028 346.57723849 -85.44286143 345.05186655 -91 343 C-90.77923552 338.03279923 -89.4384423 334.80892935 -86.9375 330.625 C-83.91206283 325.33230751 -83.05532219 322.045938 -84 316 C-85.32 315.01 -86.64 314.02 -88 313 C-89.18042096 308.67178983 -89 304.45955575 -89 300 C-89.33 299.01 -89.66 298.02 -90 297 C-90.46829268 289.62439024 -90.46829268 289.62439024 -87 285 C-86.649375 283.948125 -86.29875 282.89625 -85.9375 281.8125 C-85.628125 280.884375 -85.31875 279.95625 -85 279 C-84.34 278.67 -83.68 278.34 -83 278 C-83.56739868 273.87026372 -83.56739868 273.87026372 -85 270 C-85.42797749 265.42774623 -85.56228446 260.83758465 -85.75 256.25 C-85.81832031 254.97382813 -85.88664063 253.69765625 -85.95703125 252.3828125 C-86.03244141 250.53042969 -86.03244141 250.53042969 -86.109375 248.640625 C-86.18623535 246.94728027 -86.18623535 246.94728027 -86.26464844 245.21972656 C-85.63128907 237.51424378 -80.48862728 232.86443045 -75 228 C-70.43813882 224.78596144 -66.5507516 223.74557872 -61 224.3125 Z M378 895 C380.475 895.495 380.475 895.495 383 896 C382.89300781 896.78503906 382.78601562 897.57007813 382.67578125 898.37890625 C381.93738375 904.8498091 381.72217584 909.14674256 385 915 C388.03079316 920.41213064 388.03079316 920.41213064 387.87109375 923.4609375 C386.72587661 926.79901437 385.26627381 927.62795203 382.3125 929.5 C381.40886719 930.098125 380.50523438 930.69625 379.57421875 931.3125 C378.72472656 931.869375 377.87523437 932.42625 377 933 C369.60166324 938.48024945 367.15814013 943.5166922 365.6875 952.5 C364.39918728 959.7102806 362.64652613 962.46261293 357 967 C356.01 968.32 355.02 969.64 354 971 C352.7625 971.2165625 352.7625 971.2165625 351.5 971.4375 C348.7362646 971.7661537 348.7362646 971.7661537 347.1875 974.5625 C346.795625 975.366875 346.40375 976.17125 346 977 C344.35 976.67 342.7 976.34 341 976 C339.55384038 971.66152115 339.8156024 967.33890862 339.8125 962.8125 C339.80025391 961.89146484 339.78800781 960.97042969 339.77539062 960.02148438 C339.76339574 954.38788451 340.22118906 949.40928516 342 944 C344.5 941.5 344.5 941.5 347 940 C347.66 940 348.32 940 349 940 C349 938.68 349 937.36 349 936 C349.69867187 935.81824219 350.39734375 935.63648438 351.1171875 935.44921875 C352.02726563 935.19785156 352.93734375 934.94648437 353.875 934.6875 C354.77992188 934.44386719 355.68484375 934.20023438 356.6171875 933.94921875 C359.32113319 933.13330148 359.32113319 933.13330148 361 930 C361.41130782 928.1744694 361.78131136 926.33946031 362.125 924.5 C363.55353072 918.46681441 366.12218551 914.64023184 369.92578125 909.82421875 C373.29634132 905.23492509 375.62427712 900.15639853 378 895 Z M-46 1378 C-44.68 1379.65 -43.36 1381.3 -42 1383 C-41.01 1383.99 -40.02 1384.98 -39 1386 C-44.99101047 1390.26027411 -49.89060901 1390.71919212 -57 1390 C-57.66 1389.67 -58.32 1389.34 -59 1389 C-59.33 1387.35 -59.66 1385.7 -60 1384 C-55.38 1382.02 -50.76 1380.04 -46 1378 Z M-75 1384.6875 C-74.01 1384.790625 -73.02 1384.89375 -72 1385 C-71.34 1385.99 -70.68 1386.98 -70 1388 C-76.75 1390 -76.75 1390 -79 1390 C-79.33 1389.01 -79.66 1388.02 -80 1387 C-78 1385 -78 1385 -75 1384.6875 Z" fill="rgba(27,107,119,0.45)" stroke="rgba(201,168,76,0.85)" stroke-width="14" stroke-linejoin="round"/>
+          <g id="map-paths"></g>
+          <g id="map-markers"></g>
+        </svg>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+          <div style="display:flex;align-items:center;gap:3px;font-size:.65rem;color:var(--sand);opacity:.7"><span style="width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block"></span>مكتملة</div>
+          <div style="display:flex;align-items:center;gap:3px;font-size:.65rem;color:var(--sand);opacity:.7"><span style="width:9px;height:9px;border-radius:50%;background:var(--teal-light);display:inline-block"></span>متاحة</div>
+          <div style="display:flex;align-items:center;gap:3px;font-size:.65rem;color:var(--sand);opacity:.7"><span style="width:9px;height:9px;border-radius:50%;background:#334;display:inline-block"></span>مغلقة</div>
+        </div>
+      </div>
+      <div class="map-right"><div id="journey-list"></div></div>
+    </div>
+    <div style="margin-top:14px;text-align:center">
+      <button class="btn-secondary" onclick="Audio.nav();goTo('screen-family')">← الأسرة</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN: Game -->
+<div class="screen" id="screen-game">
+  <div class="scrollable"><div id="game-content"></div></div>
+</div>
+
+<!-- SCREEN: End -->
+<div class="screen" id="screen-end">
+  <div class="arch-top float-anim"><div class="ornament">— ✦ —</div></div>
+  <div style="font-family:'Amiri',serif;font-size:clamp(1.8rem,5vw,3rem);color:var(--gold);text-align:center;margin-bottom:8px">أحسنتَ! 🎉</div>
+  <div class="divider"></div>
+  <p style="text-align:center;color:var(--sand);font-size:.88rem;opacity:.8;margin-bottom:6px">أتممتَ رحلتك مع الأسرة النَّحوية العُمانية</p>
+  <div class="end-ring"><div class="end-num" id="end-score">0</div><div class="end-lbl">نقطة</div></div>
+  <div id="end-xp" style="text-align:center;margin-bottom:10px"></div>
+  <div id="end-msg" style="font-size:.88rem;color:var(--sand);text-align:center;margin-bottom:14px;max-width:380px;line-height:1.7;opacity:.85"></div>
+  <p style="font-size:.82rem;color:var(--gold);margin-bottom:8px;font-weight:700">شاراتك المكتسبة:</p>
+  <div class="badges-grid" id="end-badges"></div>
+  <button class="btn-primary" onclick="Audio.nav();resetGame()" style="margin-top:18px">🔄 العب مجدَّداً</button>
+</div>
+
+<script>
+'use strict';
+// ════════════════════════════════════
+// ① DATA
+// ════════════════════════════════════
+const ROLES=[
+  {id:'husband',emoji:'👨',name:'الزَّوج',term:'المسند إليه'},
+  {id:'wife',emoji:'👩',name:'الزَّوجة',term:'المسند'},
+  {id:'child',emoji:'👶',name:'الأبناء',term:'الفضلات'},
+  {id:'guest',emoji:'🎪',name:'الضّيوف',term:'التَّوابع'},
+  {id:'servant',emoji:'🔧',name:'الخَدَم',term:'الحروف'},
+];
+const LEVELS=[
+  {level:1,xp:0,title:'طالب مبتدئ',icon:'📖'},
+  {level:2,xp:80,title:'طالب مجتهد',icon:'✏️'},
+  {level:3,xp:200,title:'نحوي نابغ',icon:'🎓'},
+  {level:4,xp:400,title:'عالم نحوي',icon:'⭐'},
+  {level:5,xp:700,title:'أستاذ النَّحو',icon:'🏆'},
+];
+const ACHIEVEMENTS=[
+  {id:'first',badge:'🌱',name:'أولى الخطوات',cond:s=>s.completedGovs.length>=1},
+  {id:'scholar',badge:'📚',name:'العالم الصَّغير',cond:s=>s.completedGovs.length>=5},
+  {id:'explorer',badge:'🗺️',name:'رحَّالة عُمان',cond:s=>s.completedGovs.length>=11},
+  {id:'str5',badge:'🔥',name:'سلسلة النَّار',cond:s=>s.maxStreak>=5},
+  {id:'str10',badge:'⚡',name:'البرق',cond:s=>s.maxStreak>=10},
+  {id:'lv3',badge:'🎓',name:'النَّحوي النَّابغ',cond:s=>s.xp>=200},
+  {id:'perfect',badge:'💎',name:'الكمال',cond:s=>s.perfectRegions>0},
+  {id:'shopper',badge:'🛍️',name:'المتسوِّق',cond:s=>s.totalSpent>=10},
+];
+const GOVERNORATES=[
+  // ─── 1. مسقط ─────────────────────────────────────────────────────────────
+  {id:'muscat',name:'مَسقَط',emoji:'🏛️',badge:'🕌',badgeName:'شارة مسقط',fact:'عاصمة عُمان — تجمع الأصالة والحداثة',storyIntro:'انطلق من مسقط الجميلة، قلب عُمان!',mx:300,my:430,questions:[
+    {s:['تُعانِقُ','جِبالُ','مَسقَطَ','مِياهَ','البَحرِ'],tgt:'جِبالُ',role:'husband',diff:'easy',xp:10,hint:'ما الذي عانقَ مياهَ البحر؟ هو الفاعل.',expl:'جِبالُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل هو مَن وقع منه الفعل، ويأتي بعده مرفوعاً'},
+    {s:['تُعانِقُ','جِبالُ','مَسقَطَ','مِياهَ','البَحرِ'],tgt:'مِياهَ',role:'child',diff:'easy',xp:10,hint:'ما الذي وقع عليه العناق؟ هو المفعول به.',expl:'مِياهَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب، يقع عليه فعل الفاعل'},
+    {s:['تُعانِقُ','جِبالُ','مَسقَطَ','مِياهَ','البَحرِ'],tgt:'تُعانِقُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'تُعانِقُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل هو المسند؛ يحمل معنى الحدث'},
+    {s:['زارَ','السُّلطانُ','المَتحفَ'],tgt:'زارَ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'زارَ = فعل = مسند = الزَّوجة 👩',rule:'الفعل الماضي يدلُّ على حدث مضى'},
+    {s:['زارَ','السُّلطانُ','المَتحفَ'],tgt:'السُّلطانُ',role:'husband',diff:'easy',xp:10,hint:'مَن قام بالزِّيارة؟ هو الفاعل.',expl:'السُّلطانُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل هو مَن فعل الفعل، يأتي بعده مرفوعاً'},
+    {s:['زارَ','السُّلطانُ','المَتحفَ'],tgt:'المَتحفَ',role:'child',diff:'easy',xp:10,hint:'ما الذي وقع عليه فعل الزِّيارة؟ المفعول به.',expl:'المَتحفَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب، يقع عليه الفعل'},
+    {s:['المَتحفُ','جَميلٌ','وَاسِعٌ'],tgt:'المَتحفُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'المَتحفُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو محور الجملة الاسمية، مرفوع دائماً'},
+    {s:['المَتحفُ','جَميلٌ','وَاسِعٌ'],tgt:'جَميلٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن المتحف؟ هو الخبر.',expl:'جَميلٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن المبتدأ، يأتي بعده مرفوعاً'},
+    {s:['المَتحفُ','جَميلٌ','وَاسِعٌ'],tgt:'وَاسِعٌ',role:'guest',diff:'medium',xp:15,hint:'هذه الكلمة وصف تابع لـ(جميلٌ).',expl:'وَاسِعٌ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت تابع يصف منعوته ويتبعه في إعرابه'},
+    {s:['مَسقَطُ','مَدينةٌ','سَاحِليَّةٌ'],tgt:'مَسقَطُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'مَسقَطُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو الاسم المُتحدَّث عنه في الجملة'},
+    {s:['مَسقَطُ','مَدينةٌ','سَاحِليَّةٌ'],tgt:'مَدينةٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن مسقط؟ هو الخبر.',expl:'مَدينةٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُكمل معنى الجملة الاسمية مرفوعاً'},
+    {s:['مَسقَطُ','مَدينةٌ','سَاحِليَّةٌ'],tgt:'سَاحِليَّةٌ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(مدينةٌ) — نعت.',expl:'سَاحِليَّةٌ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يصف منعوته ويتبعه في كلِّ أحواله'},
+  ]},
+  // ─── 2. شمال الباطنة ──────────────────────────────────────────────────────
+  {id:'batinah_north',name:'شمال الباطنة',emoji:'🐟',badge:'🎣',badgeName:'شارة الصَّيد',fact:'أفضل ولاياتها صُحار — تشتهر بالصَّيد والميناء العريق',storyIntro:'وصلت ساحل الباطنة الشَّمالي، حيث يملأ الصيَّادون البحر!',mx:90,my:334,questions:[
+    {s:['لا','يُعرَفُ','عَلى','شاطِئِ','البَحرِ','بِجَميعِ','بِلادِ','الإسلامِ','مَدينةٌ','أكثرُ','مالًا','وَعِمارةً','مِن','صُحارَ'],tgt:'يُعرَفُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'يُعرَفُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل هو المسند، وهنا فعل مبنيٌّ للمجهول'},
+    {s:['لا','يُعرَفُ','عَلى','شاطِئِ','البَحرِ','بِجَميعِ','بِلادِ','الإسلامِ','مَدينةٌ','أكثرُ','مالًا','وَعِمارةً','مِن','صُحارَ'],tgt:'مالًا',role:'child',diff:'medium',xp:15,hint:'اسم منصوب يُزيل الإبهام عن (أكثرُ) — تمييز.',expl:'مالًا = تمييز = فضلة = الابن 👶',rule:'التَّمييز اسم منصوب يوضِّح المقصود ويرفع الإبهام'},
+    {s:['لا','يُعرَفُ','عَلى','شاطِئِ','البَحرِ','بِجَميعِ','بِلادِ','الإسلامِ','مَدينةٌ','أكثرُ','مالًا','وَعِمارةً','مِن','صُحارَ'],tgt:'مِن',role:'servant',diff:'hard',xp:20,hint:'تجرُّ ما بعدها — حرف جر.',expl:'مِن = حرف جر = خادم 🔧',rule:'حرف الجرِّ يجرُّ الاسم بعده ولا محلَّ له من الإعراب'},
+    {s:['يَصطادُ','الصَّيَّادُ','السَّمكَ','يَوميّاً'],tgt:'يَصطادُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'يَصطادُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل المضارع يدلُّ على حدث متجدِّد'},
+    {s:['يَصطادُ','الصَّيَّادُ','السَّمكَ','يَوميّاً'],tgt:'الصَّيَّادُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي يصطاد؟ هو الفاعل.',expl:'الصَّيَّادُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل يأتي بعد الفعل مباشرةً مرفوعاً'},
+    {s:['يَصطادُ','الصَّيَّادُ','السَّمكَ','يَوميّاً'],tgt:'السَّمكَ',role:'child',diff:'easy',xp:10,hint:'ما الذي وقع عليه الصَّيد؟ المفعول به.',expl:'السَّمكَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب، يقع عليه فعل الفاعل'},
+    {s:['يَصطادُ','الصَّيَّادُ','السَّمكَ','يَوميّاً'],tgt:'يَوميّاً',role:'child',diff:'medium',xp:15,hint:'تدلُّ على وقت الصَّيد — مفعول فيه (ظرف زمان).',expl:'يَوميّاً = مفعول فيه (ظرف زمان) = فضلة = الابن 👶',rule:'المفعول فيه يدلُّ على زمان الحدث أو مكانه'},
+    {s:['الصَّيَّادُ','مَاهرٌ','وَ','نَشيطٌ'],tgt:'مَاهرٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن الصيَّاد؟ هو الخبر.',expl:'مَاهرٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن حال المبتدأ'},
+    {s:['الصَّيَّادُ','مَاهرٌ','وَ','نَشيطٌ'],tgt:'وَ',role:'servant',diff:'hard',xp:20,hint:'تربط بين (ماهرٌ) و(نشيطٌ) — حرف عطف.',expl:'وَ = حرف عطف = خادم 🔧',rule:'حرف العطف يربط الكلمات ببعضها'},
+    {s:['الصَّيَّادُ','مَاهرٌ','وَ','نَشيطٌ'],tgt:'نَشيطٌ',role:'guest',diff:'hard',xp:20,hint:'معطوف على (ماهرٌ) وتابع له.',expl:'نَشيطٌ = معطوف = تابع = الضَّيف 🎪',rule:'المعطوف يتبع المعطوف عليه في إعرابه'},
+    {s:['رَسَت','السَّفينةُ','في','مِينَاءِ','صُحارَ'],tgt:'السَّفينةُ',role:'husband',diff:'easy',xp:10,hint:'ما الذي رسا؟ هو الفاعل.',expl:'السَّفينةُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل مباشرةً'},
+    {s:['رَسَت','السَّفينةُ','في','مِينَاءِ','صُحارَ'],tgt:'في',role:'servant',diff:'hard',xp:20,hint:'تجرُّ ما بعدها — حرف جر.',expl:'في = حرف جر = خادم 🔧',rule:'حرف الجرِّ يجرُّ الاسم بعده ولا إعراب له'},
+  ]},
+  // ─── 3. جنوب الباطنة ──────────────────────────────────────────────────────
+  {id:'batinah_south',name:'جنوب الباطنة',emoji:'⚓',badge:'🛳️',badgeName:'شارة الإِبحار',fact:'أفضل ولاياتها الرُّستاق — طبيعة وتاريخ وحصون عريقة',storyIntro:'مرحباً في جنوب الباطنة، حيث قلعة الرُّستاق الشَّامخة!',mx:182,my:471,questions:[
+    {s:['مُحافظةُ','جَنوبِ','الباطنةِ','مَزيجٌ','مِن','الطَّبيعةِ','وَالتَّاريخِ','العَريقِ'],tgt:'مَزيجٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي أُخبِر به عن المحافظة؟ هو الخبر.',expl:'مَزيجٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُتمُّ معنى المبتدأ ويأتي مرفوعاً'},
+    {s:['مُحافظةُ','جَنوبِ','الباطنةِ','مَزيجٌ','مِن','الطَّبيعةِ','وَالتَّاريخِ','العَريقِ'],tgt:'مِن',role:'servant',diff:'medium',xp:15,hint:'تجرُّ ما بعدها — حرف جر.',expl:'مِن = حرف جر = خادم 🔧',rule:'حرف الجرِّ من الخدم، يجرُّ الاسم بعده'},
+    {s:['مُحافظةُ','جَنوبِ','الباطنةِ','مَزيجٌ','مِن','الطَّبيعةِ','وَالتَّاريخِ','العَريقِ'],tgt:'العَريقِ',role:'guest',diff:'hard',xp:20,hint:'وصف تابع لـ(التَّاريخ) — نعت مجرور.',expl:'العَريقِ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في الجرِّ هنا'},
+    {s:['الرُّبَّانُ','مَاهِرٌ','في','الإِبحارِ'],tgt:'الرُّبَّانُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'الرُّبَّانُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو الاسم الذي يُتحدَّث عنه'},
+    {s:['الرُّبَّانُ','مَاهِرٌ','في','الإِبحارِ'],tgt:'مَاهِرٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن الرُّبَّان؟ هو الخبر.',expl:'مَاهِرٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يكمل معنى المبتدأ مرفوعاً'},
+    {s:['الرُّبَّانُ','مَاهِرٌ','في','الإِبحارِ'],tgt:'في',role:'servant',diff:'hard',xp:20,hint:'تجرُّ ما بعدها — حرف جر.',expl:'في = حرف جر = خادم 🔧',rule:'حرف الجرِّ يجرُّ ما بعده ولا محلَّ له من الإعراب'},
+    {s:['يُبحِرُ','الرُّبَّانُ','الشَّجاعُ','مُسرِعاً'],tgt:'يُبحِرُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'يُبحِرُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل هو المسند في الجملة الفعلية'},
+    {s:['يُبحِرُ','الرُّبَّانُ','الشَّجاعُ','مُسرِعاً'],tgt:'الرُّبَّانُ',role:'husband',diff:'easy',xp:10,hint:'مَن يُبحر؟ هو الفاعل.',expl:'الرُّبَّانُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل هو من قام بالفعل'},
+    {s:['يُبحِرُ','الرُّبَّانُ','الشَّجاعُ','مُسرِعاً'],tgt:'الشَّجاعُ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(الرُّبَّان) — نعت.',expl:'الشَّجاعُ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يصف منعوته ويتبعه في إعرابه'},
+    {s:['يُبحِرُ','الرُّبَّانُ','الشَّجاعُ','مُسرِعاً'],tgt:'مُسرِعاً',role:'child',diff:'medium',xp:15,hint:'تبيِّن هيئة الرُّبَّان حين الإبحار — حال.',expl:'مُسرِعاً = حال = فضلة = الابن 👶',rule:'الحال تبيِّن هيئة صاحبها عند وقوع الفعل'},
+    {s:['فَتَحَ','الجُندِيُّ','البَوَّابةَ','الحَديديَّةَ'],tgt:'الجُندِيُّ',role:'husband',diff:'easy',xp:10,hint:'مَن فتح البوَّابة؟ هو الفاعل.',expl:'الجُندِيُّ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل مباشرةً'},
+    {s:['فَتَحَ','الجُندِيُّ','البَوَّابةَ','الحَديديَّةَ'],tgt:'البَوَّابةَ',role:'child',diff:'easy',xp:10,hint:'ما الذي وقع عليه الفتح؟ المفعول به.',expl:'البَوَّابةَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب يقع عليه فعل الفاعل'},
+  ]},
+  // ─── 4. الداخلية ──────────────────────────────────────────────────────────
+  {id:'ad_dakhiliyah',name:'الدَّاخليَّة',emoji:'🏰',badge:'⚔️',badgeName:'شارة القلعة',fact:'أفضل ولاياتها نزوى — تاريخ عريق وحضارة إسلامية',storyIntro:'وصلت نزوى، بيضة الإسلام وحاضرة عُمان القديمة!',mx:195,my:547,questions:[
+    {s:['نزوى','مَدينةٌ','تاريخيَّةٌ','عَريقةٌ'],tgt:'نزوى',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'نزوى = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو الاسم المُخبَر عنه'},
+    {s:['نزوى','مَدينةٌ','تاريخيَّةٌ','عَريقةٌ'],tgt:'مَدينةٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن نزوى؟ هو الخبر.',expl:'مَدينةٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن المبتدأ'},
+    {s:['نزوى','مَدينةٌ','تاريخيَّةٌ','عَريقةٌ'],tgt:'تاريخيَّةٌ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(مدينةٌ) — نعت.',expl:'تاريخيَّةٌ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في التَّنكير والإعراب'},
+    {s:['نزوى','مَدينةٌ','تاريخيَّةٌ','عَريقةٌ'],tgt:'عَريقةٌ',role:'guest',diff:'hard',xp:20,hint:'وصف تابع آخر لـ(مدينةٌ) — نعت ثانٍ.',expl:'عَريقةٌ = نعت ثانٍ = تابع = الضَّيف 🎪',rule:'يمكن أن يتعدَّد النَّعت لمنعوت واحد'},
+    {s:['شَيَّدَ','الأَجدادُ','قَلعةَ','نزوى'],tgt:'شَيَّدَ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على البناء هي الفعل.',expl:'شَيَّدَ = فعل = مسند = الزَّوجة 👩',rule:'الفعل الماضي يدلُّ على حدث مضى'},
+    {s:['شَيَّدَ','الأَجدادُ','قَلعةَ','نزوى'],tgt:'الأَجدادُ',role:'husband',diff:'easy',xp:10,hint:'مَن قام بالبناء؟ هو الفاعل.',expl:'الأَجدادُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل هو من بنى وشيَّد، مرفوع'},
+    {s:['شَيَّدَ','الأَجدادُ','قَلعةَ','نزوى'],tgt:'قَلعةَ',role:'child',diff:'easy',xp:10,hint:'ما الذي شُيِّد؟ هو المفعول به.',expl:'قَلعةَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به يقع عليه الفعل منصوباً'},
+    {s:['يَصنَعُ','الحَرفِيُّ','الفِضَّةَ','النَّقيَّةَ'],tgt:'يَصنَعُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الصُّنع هي الفعل.',expl:'يَصنَعُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل المضارع يدلُّ على حدث مستمرٍّ'},
+    {s:['يَصنَعُ','الحَرفِيُّ','الفِضَّةَ','النَّقيَّةَ'],tgt:'الحَرفِيُّ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي يصنع؟ هو الفاعل.',expl:'الحَرفِيُّ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل'},
+    {s:['يَصنَعُ','الحَرفِيُّ','الفِضَّةَ','النَّقيَّةَ'],tgt:'النَّقيَّةَ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(الفضَّة) — نعت منصوب.',expl:'النَّقيَّةَ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في النَّصب هنا'},
+  ]},
+  // ─── 5. الظَّاهرة ─────────────────────────────────────────────────────────
+  {id:'dhahirah',name:'الظَّاهرة',emoji:'🐫',badge:'🌙',badgeName:'شارة الإِبل',fact:'أفضل ولاياتها عِبري — تشتهر بالإبل وقلعة عِبري',storyIntro:'أهلاً في الظَّاهرة، أرض الإبل والصَّحراء!',mx:64,my:502,questions:[
+    {s:['وِلايةُ','عِبري','مَعبَرُ','القَوافِلِ','التِّجاريَّةِ'],tgt:'مَعبَرُ',role:'wife',diff:'easy',xp:10,hint:'ما الذي أُخبِر به عن ولاية عبري؟ هو الخبر.',expl:'مَعبَرُ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُتمُّ معنى المبتدأ ويأتي مرفوعاً'},
+    {s:['وِلايةُ','عِبري','مَعبَرُ','القَوافِلِ','التِّجاريَّةِ'],tgt:'التِّجاريَّةِ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(القوافل) — نعت مجرور.',expl:'التِّجاريَّةِ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في الجرِّ والتَّعريف'},
+    {s:['وِلايةُ','عِبري','مَعبَرُ','القَوافِلِ','التِّجاريَّةِ'],tgt:'وِلايةُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'وِلايةُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو الاسم المُتحدَّث عنه في أوَّل الجملة'},
+    {s:['الإِبِلُ','حَيوانٌ','صَبورٌ'],tgt:'الإِبِلُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'الإِبِلُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ محور الجملة الاسمية'},
+    {s:['الإِبِلُ','حَيوانٌ','صَبورٌ'],tgt:'حَيوانٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي أُخبر عن الإبل؟ هو الخبر.',expl:'حَيوانٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يكمل الجملة الاسمية'},
+    {s:['الإِبِلُ','حَيوانٌ','صَبورٌ'],tgt:'صَبورٌ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(حيوانٌ) — نعت.',expl:'صَبورٌ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في كلِّ أحواله'},
+    {s:['تَتَحمَّلُ','الإِبِلُ','العَطَشَ','صابِرةً'],tgt:'تَتَحمَّلُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على التَّحمُّل هي الفعل.',expl:'تَتَحمَّلُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل المضارع يدلُّ على الاستمرار'},
+    {s:['تَتَحمَّلُ','الإِبِلُ','العَطَشَ','صابِرةً'],tgt:'العَطَشَ',role:'child',diff:'easy',xp:10,hint:'ما الذي تتحمَّله الإبل؟ هو المفعول به.',expl:'العَطَشَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب يقع عليه الفعل'},
+    {s:['تَتَحمَّلُ','الإِبِلُ','العَطَشَ','صابِرةً'],tgt:'صابِرةً',role:'child',diff:'medium',xp:15,hint:'تبيِّن هيئة الإبل عند التَّحمُّل — حال.',expl:'صابِرةً = حال = فضلة = الابن 👶',rule:'الحال فضلة منصوبة تبيِّن هيئة صاحبها'},
+    {s:['قَطَعَتِ','القَافِلةُ','الصَّحراءَ','الوَاسِعةَ'],tgt:'القَافِلةُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي قطع الصَّحراء؟ هي الفاعل.',expl:'القَافِلةُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع حتى مع الفعل المؤنَّث'},
+    {s:['قَطَعَتِ','القَافِلةُ','الصَّحراءَ','الوَاسِعةَ'],tgt:'الصَّحراءَ',role:'child',diff:'easy',xp:10,hint:'ما الذي قطعته القافلة؟ المفعول به.',expl:'الصَّحراءَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب يقع عليه فعل الفاعل'},
+    {s:['قَطَعَتِ','القَافِلةُ','الصَّحراءَ','الوَاسِعةَ'],tgt:'الوَاسِعةَ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(الصَّحراء) — نعت منصوب.',expl:'الوَاسِعةَ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في النَّصب هنا'},
+  ]},
+  // ─── 6. البُرَيمي ─────────────────────────────────────────────────────────
+  {id:'buraimi',name:'البُرَيمي',emoji:'🌵',badge:'🤝',badgeName:'شارة الحدود',fact:'أفضل ولاياتها البُرَيمي — بوَّابة عُمان الغربية',storyIntro:'عند الحدود الغربية، تقف البريمي شاهدةً!',mx:-28,my:350,questions:[
+    {s:['البُرَيمي','مَدينةٌ','حَدودِيَّةٌ','عامِرةٌ'],tgt:'البُرَيمي',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'البُرَيمي = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو الاسم الذي يُتحدَّث عنه'},
+    {s:['البُرَيمي','مَدينةٌ','حَدودِيَّةٌ','عامِرةٌ'],tgt:'مَدينةٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن البريمي؟ هو الخبر.',expl:'مَدينةٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن المبتدأ مرفوعاً'},
+    {s:['البُرَيمي','مَدينةٌ','حَدودِيَّةٌ','عامِرةٌ'],tgt:'حَدودِيَّةٌ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(مدينةٌ) — نعت.',expl:'حَدودِيَّةٌ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في التَّنكير والإعراب'},
+    {s:['يَعمَلُ','التُّجَّارُ','في','البُرَيمي'],tgt:'يَعمَلُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على العمل هي الفعل.',expl:'يَعمَلُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل في الجملة الفعلية هو المسند'},
+    {s:['يَعمَلُ','التُّجَّارُ','في','البُرَيمي'],tgt:'التُّجَّارُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي يعمل؟ هو الفاعل.',expl:'التُّجَّارُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع دائماً يقع بعد الفعل'},
+    {s:['يَعمَلُ','التُّجَّارُ','في','البُرَيمي'],tgt:'في',role:'servant',diff:'hard',xp:20,hint:'تجرُّ ما بعدها — حرف جر.',expl:'في = حرف جر = خادم 🔧',rule:'حروف الجرِّ تجرُّ ما بعدها ولا إعراب لها'},
+    {s:['يَجتَمِعُ','التُّجَّارُ','صَباحاً','إلّا','الكَسولَ'],tgt:'صَباحاً',role:'child',diff:'medium',xp:15,hint:'تدلُّ على وقت الاجتماع — مفعول فيه (ظرف زمان).',expl:'صَباحاً = مفعول فيه (ظرف زمان) = فضلة = الابن 👶',rule:'المفعول فيه يدلُّ على زمان الحدث'},
+    {s:['يَجتَمِعُ','التُّجَّارُ','صَباحاً','إلّا','الكَسولَ'],tgt:'الكَسولَ',role:'child',diff:'hard',xp:20,hint:'اسم منصوب بعد (إلّا) — مستثنى.',expl:'الكَسولَ = مستثنى (الاستثناء) = فضلة = الابن 👶',rule:'المستثنى بـ(إلّا) بعد كلام تامٍّ مُثبَت يُنصب'},
+    {s:['البُستانُ','الجَميلُ','مُثمِرٌ'],tgt:'البُستانُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'البُستانُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو أوَّل ركني الجملة الاسمية'},
+    {s:['البُستانُ','الجَميلُ','مُثمِرٌ'],tgt:'الجَميلُ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(البستان) — نعت.',expl:'الجَميلُ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في التَّعريف والرَّفع'},
+    {s:['البُستانُ','الجَميلُ','مُثمِرٌ'],tgt:'مُثمِرٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي أُخبِر به عن البستان؟ هو الخبر.',expl:'مُثمِرٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُتمُّ معنى الجملة الاسمية مرفوعاً'},
+  ]},
+  // ─── 7. مُسَندَم ──────────────────────────────────────────────────────────
+  {id:'musandam',name:'مُسَندَم',emoji:'⛵',badge:'🏔️',badgeName:'شارة القمَّة',fact:'أقصى شمال عُمان — خلجانٌ ساحرة تطلُّ على مضيق هرمز',storyIntro:'وصلت مسندم، جوهرة الشَّمال وخلجانها السَّاحرة!',mx:25,my:46,questions:[
+    {s:['مُسَندَمُ','جَوهرةُ','الشَّمالِ','وَ','حارِسةُ','مَضيقِ','هُرمُزَ'],tgt:'جَوهرةُ',role:'wife',diff:'easy',xp:10,hint:'ما الذي أُخبِر به عن مسندم؟ هو الخبر.',expl:'جَوهرةُ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُتمُّ معنى المبتدأ ويأتي مرفوعاً'},
+    {s:['مُسَندَمُ','جَوهرةُ','الشَّمالِ','وَ','حارِسةُ','مَضيقِ','هُرمُزَ'],tgt:'حارِسةُ',role:'guest',diff:'medium',xp:15,hint:'اسم معطوف على (جوهرةُ)، والمعطوف من التَّوابع.',expl:'حارِسةُ = معطوف = تابع = الضَّيف 🎪',rule:'المعطوف تابع يشارك المعطوف عليه في إعرابه'},
+    {s:['مُسَندَمُ','جَوهرةُ','الشَّمالِ','وَ','حارِسةُ','مَضيقِ','هُرمُزَ'],tgt:'وَ',role:'servant',diff:'hard',xp:20,hint:'تربط بين (جوهرةُ) و(حارسةُ) — حرف عطف.',expl:'وَ = حرف عطف = خادم 🔧',rule:'حرف العطف من الخدم، يربط ولا محلَّ له من الإعراب'},
+    {s:['وَصَلَ','القَارِبُ','الصَّغيرُ'],tgt:'وَصَلَ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الوصول هي الفعل.',expl:'وَصَلَ = فعل = مسند = الزَّوجة 👩',rule:'الفعل يحمل معنى الحدث في الجملة'},
+    {s:['وَصَلَ','القَارِبُ','الصَّغيرُ'],tgt:'القَارِبُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي وصل؟ هو الفاعل.',expl:'القَارِبُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل'},
+    {s:['وَصَلَ','القَارِبُ','الصَّغيرُ'],tgt:'الصَّغيرُ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(القارب) — نعت.',expl:'الصَّغيرُ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في الرَّفع هنا'},
+    {s:['مُسَندَمُ','مُحافظةٌ','خَلَّابةٌ','في','الشَّمالِ'],tgt:'مُسَندَمُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'مُسَندَمُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ في أوَّل الجملة الاسمية'},
+    {s:['مُسَندَمُ','مُحافظةٌ','خَلَّابةٌ','في','الشَّمالِ'],tgt:'خَلَّابةٌ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(محافظةٌ) — نعت.',expl:'خَلَّابةٌ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يصف منعوته ويتبعه'},
+    {s:['مُسَندَمُ','مُحافظةٌ','خَلَّابةٌ','في','الشَّمالِ'],tgt:'في',role:'servant',diff:'hard',xp:20,hint:'تجرُّ ما بعدها — حرف جر.',expl:'في = حرف جر = خادم 🔧',rule:'حروف الجرِّ من الخدم، تجرُّ ما بعدها'},
+    {s:['رَأى','الغَوَّاصُ','الأَسماكَ','المُلوَّنةَ'],tgt:'رَأى',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الرُّؤية هي الفعل.',expl:'رَأى = فعل = مسند = الزَّوجة 👩',rule:'الفعل الماضي يدلُّ على حدث مضى'},
+    {s:['رَأى','الغَوَّاصُ','الأَسماكَ','المُلوَّنةَ'],tgt:'الغَوَّاصُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي رأى؟ هو الفاعل.',expl:'الغَوَّاصُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل مباشرةً'},
+    {s:['رَأى','الغَوَّاصُ','الأَسماكَ','المُلوَّنةَ'],tgt:'الأَسماكَ',role:'child',diff:'easy',xp:10,hint:'ما الذي رآه الغوَّاص؟ المفعول به.',expl:'الأَسماكَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب يقع عليه فعل الفاعل'},
+  ]},
+  // ─── 8. شمال الشَّرقيَّة ──────────────────────────────────────────────────
+  {id:'sharqiyah_north',name:'شمال الشَّرقيَّة',emoji:'🌴',badge:'🍯',badgeName:'شارة التَّمر',fact:'أفضل ولاياتها إبراء — تشتهر بالتَّمر العُماني الفاخر',storyIntro:'في الشَّرقيَّة الخضراء، تتدلَّى عناقيد التَّمر!',mx:370,my:530,questions:[
+    {s:['تُنتِجُ','إبراءُ','التَّمرَ','الفاخِرَ'],tgt:'تُنتِجُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'تُنتِجُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل هو المسند في الجملة الفعلية'},
+    {s:['تُنتِجُ','إبراءُ','التَّمرَ','الفاخِرَ'],tgt:'إبراءُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي يُنتج التَّمر؟ هو الفاعل.',expl:'إبراءُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل مباشرةً'},
+    {s:['تُنتِجُ','إبراءُ','التَّمرَ','الفاخِرَ'],tgt:'التَّمرَ',role:'child',diff:'easy',xp:10,hint:'ما الذي وقع عليه الإنتاج؟ المفعول به.',expl:'التَّمرَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب يقع عليه فعل الفاعل'},
+    {s:['تُنتِجُ','إبراءُ','التَّمرَ','الفاخِرَ'],tgt:'الفاخِرَ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(التَّمر) — نعت منصوب.',expl:'الفاخِرَ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في النَّصب هنا'},
+    {s:['قَطَفَ','الفَلَّاحُ','التَّمرَ','النَّاضِجَ'],tgt:'قَطَفَ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على القطف هي الفعل.',expl:'قَطَفَ = فعل = مسند = الزَّوجة 👩',rule:'الفعل هو المسند في الجملة الفعلية'},
+    {s:['قَطَفَ','الفَلَّاحُ','التَّمرَ','النَّاضِجَ'],tgt:'الفَلَّاحُ',role:'husband',diff:'easy',xp:10,hint:'مَن قطف التَّمر؟ هو الفاعل.',expl:'الفَلَّاحُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل'},
+    {s:['النَّخلُ','رَمزُ','عُمانَ','الخَالِدُ'],tgt:'النَّخلُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'النَّخلُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ محور الجملة الاسمية'},
+    {s:['النَّخلُ','رَمزُ','عُمانَ','الخَالِدُ'],tgt:'رَمزُ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن النَّخل؟ هو الخبر.',expl:'رَمزُ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن المبتدأ مرفوعاً'},
+    {s:['النَّخلُ','رَمزُ','عُمانَ','الخَالِدُ'],tgt:'الخَالِدُ',role:'guest',diff:'hard',xp:20,hint:'وصف تابع لـ(النَّخل) — نعت.',expl:'الخَالِدُ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يكون بعد منعوته'},
+    {s:['زَرَعَ','الفَلَّاحُ','الأَرضَ','الخَصيبةَ'],tgt:'الأَرضَ',role:'child',diff:'easy',xp:10,hint:'ما الذي وقع عليه الزَّرع؟ المفعول به.',expl:'الأَرضَ = مفعول به = فضلة = الابن 👶',rule:'المفعول به منصوب يقع عليه فعل الفاعل'},
+    {s:['زَرَعَ','الفَلَّاحُ','الأَرضَ','الخَصيبةَ'],tgt:'الخَصيبةَ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(الأرض) — نعت منصوب.',expl:'الخَصيبةَ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في النَّصب'},
+  ]},
+  // ─── 9. جنوب الشَّرقيَّة ──────────────────────────────────────────────────
+  {id:'sharqiyah_south',name:'جنوب الشَّرقيَّة',emoji:'🐢',badge:'🌊',badgeName:'شارة السَّلاحف',fact:'أفضل ولاياتها صور — تشتهر بسلاحف رأس الحدِّ النَّادرة',storyIntro:'في صور الجميلة، تضع السَّلاحف بيضها!',mx:457,my:620,questions:[
+    {s:['تَضَعُ','السَّلاحِفُ','بَيضَها','لَيلاً'],tgt:'تَضَعُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'تَضَعُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل في الجملة الفعلية هو المسند'},
+    {s:['تَضَعُ','السَّلاحِفُ','بَيضَها','لَيلاً'],tgt:'السَّلاحِفُ',role:'husband',diff:'easy',xp:10,hint:'مَن تضع البيض؟ هي الفاعل.',expl:'السَّلاحِفُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل مباشرة'},
+    {s:['تَضَعُ','السَّلاحِفُ','بَيضَها','لَيلاً'],tgt:'بَيضَها',role:'child',diff:'easy',xp:10,hint:'ما الذي تضعه السَّلاحف؟ المفعول به.',expl:'بَيضَها = مفعول به = فضلة = الابن 👶',rule:'المفعول به يقع عليه فعل الفاعل'},
+    {s:['تَضَعُ','السَّلاحِفُ','بَيضَها','لَيلاً'],tgt:'لَيلاً',role:'child',diff:'medium',xp:15,hint:'تدلُّ على وقت الوضع — مفعول فيه (ظرف زمان).',expl:'لَيلاً = مفعول فيه (ظرف زمان) = فضلة = الابن 👶',rule:'المفعول فيه يبيِّن زمان الحدث'},
+    {s:['الشَّاطئُ','جَميلٌ','وَ','نَظيفٌ'],tgt:'الشَّاطئُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'الشَّاطئُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ في بداية الجملة الاسمية'},
+    {s:['الشَّاطئُ','جَميلٌ','وَ','نَظيفٌ'],tgt:'جَميلٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن الشَّاطئ؟ هو الخبر.',expl:'جَميلٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن المبتدأ'},
+    {s:['الشَّاطئُ','جَميلٌ','وَ','نَظيفٌ'],tgt:'وَ',role:'servant',diff:'hard',xp:20,hint:'تربط بين (جميلٌ) و(نظيفٌ) — حرف عطف.',expl:'وَ = حرف عطف = خادم 🔧',rule:'حرف العطف يربط بين الكلمات المتجانسة'},
+    {s:['الشَّاطئُ','جَميلٌ','وَ','نَظيفٌ'],tgt:'نَظيفٌ',role:'guest',diff:'hard',xp:20,hint:'معطوفة على (جميلٌ) وتابعة لها.',expl:'نَظيفٌ = معطوف = تابع = الضَّيف 🎪',rule:'المعطوف يتبع المعطوف عليه في إعرابه'},
+    {s:['سارَ','الغَوَّاصُ','وَالشَّاطئَ','نَشيطاً'],tgt:'وَالشَّاطئَ',role:'child',diff:'hard',xp:20,hint:'اسم منصوب بعد واو المعيَّة يدلُّ على المصاحبة — مفعول معه.',expl:'وَالشَّاطئَ = مفعول معه = فضلة = الابن 👶',rule:'المفعول معه اسم منصوب بعد واو بمعنى (مع)'},
+    {s:['سارَ','الغَوَّاصُ','وَالشَّاطئَ','نَشيطاً'],tgt:'نَشيطاً',role:'child',diff:'medium',xp:15,hint:'تبيِّن هيئة الغوَّاص وقت السَّير — حال.',expl:'نَشيطاً = حال = فضلة = الابن 👶',rule:'الحال فضلة منصوبة تبيِّن هيئة صاحبها'},
+    {s:['سارَ','الغَوَّاصُ','وَالشَّاطئَ','نَشيطاً'],tgt:'الغَوَّاصُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي سار؟ هو الفاعل.',expl:'الغَوَّاصُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل مباشرةً'},
+  ]},
+  // ─── 10. الوسطى ───────────────────────────────────────────────────────────
+  {id:'wusta',name:'الوُسطى',emoji:'🏜️',badge:'🦅',badgeName:'شارة الصَّحراء',fact:'أفضل ولاياتها هَيما — أكبر المحافظات مساحةً',storyIntro:'في قلب الصَّحراء العُمانية، تمتدُّ الوسطى!',mx:110,my:850,questions:[
+    {s:['الوُسطى','في','عُمانَ','بِطَبيعةٍ','جَذَّابةٍ'],tgt:'الوُسطى',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'الوُسطى = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو الاسم المُتحدَّث عنه في أوَّل الجملة'},
+    {s:['الوُسطى','في','عُمانَ','بِطَبيعةٍ','جَذَّابةٍ'],tgt:'جَذَّابةٍ',role:'guest',diff:'medium',xp:15,hint:'صفة تابعة لـ(طبيعةٍ) — نعت مجرور.',expl:'جَذَّابةٍ = نعت (صفة) = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في الجرِّ والتَّنكير'},
+    {s:['الوُسطى','في','عُمانَ','بِطَبيعةٍ','جَذَّابةٍ'],tgt:'في',role:'servant',diff:'hard',xp:20,hint:'تجرُّ ما بعدها — حرف جر.',expl:'في = حرف جر = خادم 🔧',rule:'حرف الجرِّ من الخدم، يجرُّ الاسم بعده'},
+    {s:['الصَّحراءُ','وَاسعةٌ','وَ','هادِئةٌ'],tgt:'الصَّحراءُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'الصَّحراءُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو المُتحدَّث عنه في الجملة'},
+    {s:['الصَّحراءُ','وَاسعةٌ','وَ','هادِئةٌ'],tgt:'وَاسعةٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن الصَّحراء؟ هو الخبر.',expl:'وَاسعةٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن المبتدأ ويكمل المعنى'},
+    {s:['الصَّحراءُ','وَاسعةٌ','وَ','هادِئةٌ'],tgt:'وَ',role:'servant',diff:'hard',xp:20,hint:'تربط بين الخبرين — حرف عطف.',expl:'وَ = حرف عطف = خادم 🔧',rule:'حرف العطف من الخدم يربط ولا إعراب له'},
+    {s:['الصَّحراءُ','وَاسعةٌ','وَ','هادِئةٌ'],tgt:'هادِئةٌ',role:'guest',diff:'hard',xp:20,hint:'معطوفة على (واسعةٌ) وتابعة لها.',expl:'هادِئةٌ = معطوف = تابع = الضَّيف 🎪',rule:'المعطوف تابع يشارك المعطوف عليه الإعراب'},
+    {s:['عَاشَ','الرُّحَّالةُ','في','الوُسطى','شَهراً'],tgt:'عَاشَ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الحدث هي الفعل.',expl:'عَاشَ = فعل = مسند = الزَّوجة 👩',rule:'الفعل المسند يحمل معنى الحدث'},
+    {s:['عَاشَ','الرُّحَّالةُ','في','الوُسطى','شَهراً'],tgt:'الرُّحَّالةُ',role:'husband',diff:'easy',xp:10,hint:'مَن الذي عاش هناك؟ هو الفاعل.',expl:'الرُّحَّالةُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل'},
+    {s:['عَاشَ','الرُّحَّالةُ','في','الوُسطى','شَهراً'],tgt:'شَهراً',role:'child',diff:'medium',xp:15,hint:'تدلُّ على مدَّة الإقامة — مفعول فيه (ظرف زمان).',expl:'شَهراً = مفعول فيه (ظرف زمان) = فضلة = الابن 👶',rule:'المفعول فيه يدلُّ على مدَّة الحدث'},
+    {s:['السَّمَاءُ','صَافِيَةٌ','فَوقَ','الوُسطى'],tgt:'السَّمَاءُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'السَّمَاءُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ أوَّل ركني الجملة الاسمية'},
+    {s:['السَّمَاءُ','صَافِيَةٌ','فَوقَ','الوُسطى'],tgt:'صَافِيَةٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن السَّماء؟ هو الخبر.',expl:'صَافِيَةٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن حال المبتدأ مرفوعاً'},
+  ]},
+  // ─── 11. ظَفار ────────────────────────────────────────────────────────────
+  {id:'dhofar',name:'ظَفار',emoji:'🌿',badge:'🧴',badgeName:'شارة اللُّبان',fact:'أهم ولاياتها صَلالة — مشهورة باللُّبان والخريف',storyIntro:'وصلت ظفار الخضراء، أرض اللُّبان والخريف الفريد!',mx:-252,my:1441,questions:[
+    {s:['ظَفارُ','أرضُ','اللُّبانِ'],tgt:'ظَفارُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'ظَفارُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ هو الاسم المُتحدَّث عنه في أوَّل الجملة'},
+    {s:['ظَفارُ','أرضُ','اللُّبانِ'],tgt:'أرضُ',role:'wife',diff:'easy',xp:10,hint:'ما الذي أُخبِر به عن ظفار؟ هو الخبر.',expl:'أرضُ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُتمُّ معنى المبتدأ ويأتي مرفوعاً'},
+    {s:['يَنتُجُ','اللُّبانُ','مِن','أَشجارٍ','نادِرةٍ'],tgt:'يَنتُجُ',role:'wife',diff:'easy',xp:10,hint:'الكلمة التي تدلُّ على الإنتاج هي الفعل.',expl:'يَنتُجُ = فعل = مسند = الزَّوجة 👩',rule:'الفعل المضارع يدلُّ على حدث حاليٍّ أو مستمرٍّ'},
+    {s:['يَنتُجُ','اللُّبانُ','مِن','أَشجارٍ','نادِرةٍ'],tgt:'اللُّبانُ',role:'husband',diff:'easy',xp:10,hint:'مَن ينتج؟ هو الفاعل.',expl:'اللُّبانُ = فاعل = مسند إليه = الزَّوج 👨',rule:'الفاعل مرفوع يأتي بعد الفعل'},
+    {s:['يَنتُجُ','اللُّبانُ','مِن','أَشجارٍ','نادِرةٍ'],tgt:'مِن',role:'servant',diff:'hard',xp:20,hint:'تجرُّ ما بعدها — حرف جر.',expl:'مِن = حرف جر = خادم 🔧',rule:'حرف الجرِّ يجرُّ الاسم الذي يليه'},
+    {s:['يَنتُجُ','اللُّبانُ','مِن','أَشجارٍ','نادِرةٍ'],tgt:'نادِرةٍ',role:'guest',diff:'hard',xp:20,hint:'وصف تابع لـ(أشجارٍ) — نعت مجرور.',expl:'نادِرةٍ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يتبع منعوته في الجرِّ هنا'},
+    {s:['صَلالةُ','مَدينةٌ','خَضراءُ','وَ','جَميلةٌ'],tgt:'صَلالةُ',role:'husband',diff:'easy',xp:10,hint:'عمَّ تتحدَّث الجملة؟ هو المبتدأ.',expl:'صَلالةُ = مبتدأ = مسند إليه = الزَّوج 👨',rule:'المبتدأ في بداية الجملة الاسمية'},
+    {s:['صَلالةُ','مَدينةٌ','خَضراءُ','وَ','جَميلةٌ'],tgt:'مَدينةٌ',role:'wife',diff:'easy',xp:10,hint:'ما الذي قيل عن صلالة؟ هو الخبر.',expl:'مَدينةٌ = خبر = مسند = الزَّوجة 👩',rule:'الخبر يُخبر عن المبتدأ ويكمل المعنى'},
+    {s:['صَلالةُ','مَدينةٌ','خَضراءُ','وَ','جَميلةٌ'],tgt:'خَضراءُ',role:'guest',diff:'medium',xp:15,hint:'وصف تابع لـ(مدينةٌ) — نعت.',expl:'خَضراءُ = نعت = تابع = الضَّيف 🎪',rule:'النَّعت يصف منعوته ويتبعه في إعرابه'},
+    {s:['صَلالةُ','مَدينةٌ','خَضراءُ','وَ','جَميلةٌ'],tgt:'وَ',role:'servant',diff:'hard',xp:20,hint:'تربط بين الوصفين — حرف عطف.',expl:'وَ = حرف عطف = خادم 🔧',rule:'حرف العطف يربط الأوصاف المتعاطفة'},
+    {s:['صَلالةُ','مَدينةٌ','خَضراءُ','وَ','جَميلةٌ'],tgt:'جَميلةٌ',role:'guest',diff:'hard',xp:20,hint:'معطوفة على (خضراءُ) وتابعة لها.',expl:'جَميلةٌ = معطوف = تابع = الضَّيف 🎪',rule:'المعطوف تابع للمعطوف عليه في كلِّ أحواله'},
+    {s:['يا','أهلَ','ظَفارَ','رَحَّبتُم','بِالزَّائِرينَ'],tgt:'أهلَ',role:'child',diff:'hard',xp:20,hint:'اسم وقع بعد أداة النِّداء (يا) — منادى.',expl:'أهلَ = منادى (مضاف منصوب) = فضلة = الابن 👶',rule:'المنادى المضاف يُنصب بعد أداة النِّداء'},
+    {s:['يا','أهلَ','ظَفارَ','رَحَّبتُم','بِالزَّائِرينَ'],tgt:'يا',role:'servant',diff:'hard',xp:20,hint:'أداة نداء — حرف.',expl:'يا = حرف نداء = خادم 🔧',rule:'حرف النِّداء من الخدم، لا محلَّ له من الإعراب'},
+  ]},
+];
+
+// ════════════════════════════════════
+// ② STORAGE
+// ════════════════════════════════════
+const Storage=(()=>{
+  const K='nahwiya_v4',KS='nahwiya_settings_v4';
+  const dd=()=>({score:0,xp:0,coins:15,streak:0,maxStreak:0,completedGovs:[],earnedBadges:[],unlockedAch:[],totalAnswered:0,totalCorrect:0,perfectRegions:0,totalSpent:0,lastPlayed:null});
+  const ds=()=>({sound:true,anim:true,mode:'normal',qCount:5});
+  return{
+    load(){try{return{...dd(),...JSON.parse(localStorage.getItem(K)||'{}')};}catch(e){return dd();}},
+    save(d){try{localStorage.setItem(K,JSON.stringify({...d,lastPlayed:Date.now()}));}catch(e){}},
+    loadS(){try{return{...ds(),...JSON.parse(localStorage.getItem(KS)||'{}')};}catch(e){return ds();}},
+    saveS(s){try{localStorage.setItem(KS,JSON.stringify(s));}catch(e){}},
+    reset(){localStorage.removeItem(K);location.reload();}
+  };
+})();
+
+// ════════════════════════════════════
+// ③ SETTINGS
+// ════════════════════════════════════
+const Settings=(()=>{
+  let s=Storage.loadS();
+  function p(){Storage.saveS(s);}
+  function sync(){
+    const ss=document.getElementById('set-sound');if(ss)ss.checked=s.sound;
+    const sa=document.getElementById('set-anim');if(sa)sa.checked=s.anim;
+    document.querySelectorAll('#seg-mode .seg-opt').forEach(b=>b.classList.toggle('active',b.dataset.mode===s.mode));
+    document.querySelectorAll('#seg-qcount .seg-opt').forEach(b=>b.classList.toggle('active',+b.dataset.q===s.qCount));
+  }
+  return{
+    get sound(){return s.sound;},get anim(){return s.anim;},get mode(){return s.mode;},get qCount(){return s.qCount;},
+    setSound(v){s.sound=v;Audio.setMuted(!v);p();if(v)Audio.click();},
+    setAnim(v){s.anim=v;p();Audio.click();},
+    setMode(m){s.mode=m;p();sync();Audio.click();},
+    setQCount(n){s.qCount=n;p();sync();Audio.click();},
+    syncUI:sync,
+    confirmReset(){Audio.warn();if(confirm('سيتمُّ حذف كلِّ تقدُّمك. هل أنتَ متأكِّد؟'))Storage.reset();}
+  };
+})();
+
+// ════════════════════════════════════
+// ④ AUDIO
+// ════════════════════════════════════
+const Audio=(()=>{
+  let ctx=null,muted=false;
+  function gc(){if(!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return ctx;}
+  function tone(notes){
+    if(muted)return;const c=gc();if(!c)return;let t=c.currentTime;
+    notes.forEach(([freq,dur,vol=0.28,type='sine'])=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.connect(g);g.connect(c.destination);o.type=type;
+      o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);
+      g.gain.exponentialRampToValueAtTime(0.001,t+dur);o.start(t);o.stop(t+dur);t+=dur;
+    });
+  }
+  return{
+    setMuted(v){muted=v;const b=document.getElementById('btn-sound');if(b)b.textContent=v?'🔇':'🔊';},
+    toggle(){muted=!muted;Settings.setSound(!muted);if(!muted)this.correct();},
+    click(){tone([[440,0.06,0.15],[550,0.04,0.1]]);},
+    nav(){tone([[523,0.07,0.2],[659,0.09,0.18]]);},
+    select(){tone([[660,0.05,0.18]]);},
+    hint(){tone([[784,0.07,0.2],[659,0.05,0.12]]);},
+    shop(){tone([[523,0.06,0.2],[784,0.08,0.22]]);},
+    warn(){tone([[220,0.1,0.2,'sawtooth']]);},
+    correct(){tone([[523,0.09],[659,0.09],[784,0.15,0.35]]);},
+    wrong(){tone([[330,0.09,0.25],[220,0.18,0.2]]);},
+    streak(){tone([[880,0.06],[1047,0.06],[1319,0.12,0.3]]);},
+    levelUp(){tone([[523,0.07],[659,0.07],[784,0.07],[1047,0.22,0.4]]);},
+    achieve(){tone([[784,0.07],[988,0.07],[1175,0.07],[1568,0.18,0.35]]);},
+    coin(){tone([[880,0.05,0.2],[1047,0.07,0.18]]);},
+    skip(){tone([[523,0.06,0.18],[392,0.08,0.15]]);},
+    freeze(){tone([[440,0.05,0.2],[330,0.05,0.15],[440,0.08,0.2]]);},
+    timeout(){tone([[330,0.12,0.22,'sawtooth'],[220,0.2,0.18,'sawtooth']]);},
+  };
+})();
+
+// ════════════════════════════════════
+// ⑤ GAMIFICATION
+// ════════════════════════════════════
+const Gam={
+  lvl(xp){let c=LEVELS[0],n=LEVELS[1]||null;for(let i=LEVELS.length-1;i>=0;i--){if(xp>=LEVELS[i].xp){c=LEVELS[i];n=LEVELS[i+1]||null;break;}}return{c,n};},
+  xpBar(xp){const{c,n}=this.lvl(xp);if(!n)return{pct:100,label:`${xp} XP (الحدُّ الأقصى)`,name:c.title,icon:c.icon};const r=n.xp-c.xp,e=xp-c.xp;return{pct:Math.min(100,Math.round(e/r*100)),label:`${e} / ${r} XP`,name:c.title,icon:c.icon};},
+  calcXP(q,tl){if(Settings.mode==='practice')return 0;let b=q.xp||10;if(Settings.mode==='timed'&&tl>30)b=Math.round(b*1.5);return b;},
+  checkAch(d){const n=[];ACHIEVEMENTS.forEach(a=>{if(!d.unlockedAch.includes(a.id)&&a.cond(d)){d.unlockedAch.push(a.id);n.push(a);}});return n;},
+  shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+};
+
+// ════════════════════════════════════
+// ⑥ STATE
+// ════════════════════════════════════
+const State=(()=>{
+  let data=Storage.load();
+  let gov=null,queue=[],qIdx=0,selRole=null,answered=false,govErrors=0,qStart=0,sessionCorrect=0;
+  let timerSec=0,timerInt=null,timerFrozen=false;
+  return{
+    get score(){return data.score;},get xp(){return data.xp;},get coins(){return data.coins;},
+    get streak(){return data.streak;},get maxStreak(){return data.maxStreak;},
+    get completedGovs(){return data.completedGovs;},get earnedBadges(){return data.earnedBadges;},
+    get totalAnswered(){return data.totalAnswered;},get totalCorrect(){return data.totalCorrect;},
+    get unlockedAch(){return data.unlockedAch;},get totalSpent(){return data.totalSpent||0;},
+    get gov(){return gov;},get queue(){return queue;},get qIdx(){return qIdx;},
+    get curQ(){return queue[qIdx];},get selRole(){return selRole;},get answered(){return answered;},
+    get timerSec(){return timerSec;},
+    get sessionCorrect(){return sessionCorrect;},
+    get passThreshold(){return Math.ceil(queue.length*0.65);},
+
+    initGov(g){
+      gov=g; govErrors=0; sessionCorrect=0;
+      // Difficulty weights by level: higher level = harder questions weighted more
+      const lvl=Gam.lvl(data.xp).c.level;
+      const W={1:{easy:5,medium:1,hard:0},2:{easy:3,medium:2,hard:1},3:{easy:2,medium:2,hard:2},4:{easy:1,medium:2,hard:3},5:{easy:0,medium:1,hard:4}}[Math.min(lvl,5)];
+      // Build weighted pool
+      const expanded=[];
+      g.questions.forEach(q=>{const cnt=W[q.diff]||0;if(cnt>0)for(let i=0;i<cnt;i++)expanded.push(q);});
+      Gam.shuffle(expanded);
+      // Deduplicate to build queue
+      const seen=new Set(); queue=[];
+      // السؤالان (١) و(٢) مثبَّتان دائماً: جملة المحافظة الأساسيَّة
+      const PIN=Math.min(2,Settings.qCount,g.questions.length);
+      for(let i=0;i<PIN;i++){const q=g.questions[i];seen.add(q.tgt+'|'+q.s.join(''));queue.push(q);}
+      for(const q of expanded){const k=q.tgt+'|'+q.s.join('');if(!seen.has(k)){seen.add(k);queue.push(q);if(queue.length>=Settings.qCount)break;}}
+      // If not enough (e.g. level 1, mostly hard pool) — fill from remaining
+      if(queue.length<Math.min(Settings.qCount,g.questions.length)){
+        const rem=g.questions.filter(q=>!seen.has(q.tgt+'|'+q.s.join('')));
+        Gam.shuffle(rem); queue.push(...rem.slice(0,Settings.qCount-queue.length));
+      }
+      qIdx=0; answered=false; selRole=null;
+    },
+
+    nextQ(){qIdx++;answered=false;selRole=null;},
+    setRole(r){selRole=r;},
+    setAnswered(){answered=true;},
+    addScore(n){data.score=Math.max(0,data.score+n);},
+    addXP(n){const p=data.xp;data.xp+=n;return p;},
+    addCoins(n){data.coins+=n;},
+    spendCoins(n){if(data.coins<n)return false;data.coins-=n;data.totalSpent=(data.totalSpent||0)+n;return true;},
+    incStreak(){data.streak++;if(data.streak>data.maxStreak)data.maxStreak=data.streak;},
+    resetStreak(){data.streak=0;},
+    markAnswer(ok){data.totalAnswered++;if(ok){data.totalCorrect++;sessionCorrect++;}else govErrors++;},
+    completeGov(id,badge){if(!data.completedGovs.includes(id)){data.completedGovs.push(id);if(!data.earnedBadges.find(b=>b.id===id))data.earnedBadges.push(badge);if(govErrors===0)data.perfectRegions=(data.perfectRegions||0)+1;}},
+    save(){Storage.save(data);},fullData(){return{...data};},
+    reset(){data={score:0,xp:0,coins:15,streak:0,maxStreak:0,completedGovs:[],earnedBadges:[],unlockedAch:[],totalAnswered:0,totalCorrect:0,perfectRegions:0,totalSpent:0,lastPlayed:null};gov=null;queue=[];qIdx=0;},
+    startQTimer(){qStart=Date.now();},
+    elapsedSec(){return Math.round((Date.now()-qStart)/1000);},
+    startTimer(sec,onTick,onExpire){this.stopTimer();timerSec=sec;timerFrozen=false;onTick(timerSec);timerInt=setInterval(()=>{if(timerFrozen)return;timerSec--;onTick(timerSec);if(timerSec<=0){this.stopTimer();onExpire();}},1000);},
+    stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}},
+    freezeTimer(s){timerFrozen=true;timerSec+=s;setTimeout(()=>{timerFrozen=false;},s*1000);}
+  };
+})();
+
+// ════════════════════════════════════
+// ⑦ UI
+// ════════════════════════════════════
+const UI={
+  hud(){
+    const el=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;};
+    el('hud-gov',State.gov?.name||'-');el('hud-score',State.score);
+    el('hud-streak',State.streak>0?State.streak+'🔥':'0');el('hud-coins',State.coins);
+  },
+  showAch(a){
+    const t=document.getElementById('ach-toast');
+    document.getElementById('ach-badge').textContent=a.badge;
+    document.getElementById('ach-name').textContent=a.name;
+    t.classList.add('show');Audio.achieve();
+    setTimeout(()=>t.classList.remove('show'),3200);
+  },
+  showLevelUp(l){
+    document.getElementById('lvlup-title').textContent=`🎉 ترقِّيت: ${l.icon} ${l.title}!`;
+    document.getElementById('lvlup-sub').textContent=`أنتَ الآن في المستوى ${l.level}`;
+    document.getElementById('lvlup-ov').classList.add('show');
+    Audio.levelUp();
+  },
+  checkLevelUp(pXP,nXP){const p=Gam.lvl(pXP).c,n=Gam.lvl(nXP).c;if(n.level>p.level)setTimeout(()=>this.showLevelUp(n),700);},
+  checkAch(){const o=Gam.checkAch(State.fullData());o.forEach((a,i)=>setTimeout(()=>this.showAch(a),i*1000));if(o.length)State.save();},
+  openStats(){
+    Audio.click();const d=State.fullData();const{c}=Gam.lvl(d.xp);const xp=Gam.xpBar(d.xp);
+    const acc=d.totalAnswered>0?Math.round(d.totalCorrect/d.totalAnswered*100):0;
+    document.getElementById('stats-grid').innerHTML=`
+      <div class="stat-card"><div class="stat-val" style="color:var(--gold)">${d.score}</div><div class="stat-lbl">النُّقاط</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:#D7BDE2">${d.xp} XP</div><div class="stat-lbl">${c.icon} ${c.title}</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--streak)">${d.maxStreak}🔥</div><div class="stat-lbl">أعلى سلسلة</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--green)">${acc}%</div><div class="stat-lbl">نسبة الصَّحة</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--teal-light)">${d.completedGovs.length}/${GOVERNORATES.length}</div><div class="stat-lbl">محافظات</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--coin)">${d.coins}🪙</div><div class="stat-lbl">العملات</div></div>`;
+    document.getElementById('st-lvl-name').textContent=`${xp.icon} ${xp.name}`;
+    document.getElementById('st-xp-txt').textContent=xp.label;
+    document.getElementById('st-xp-fill').style.width=xp.pct+'%';
+    document.getElementById('stats-ov').classList.add('show');
+  },
+  openSettings(){Audio.click();Settings.syncUI();document.getElementById('settings-ov').classList.add('show');},
+  closeSettings(){Audio.click();document.getElementById('settings-ov').classList.remove('show');},
+  openShop(){
+    Audio.shop();
+    const mode=Settings.mode;
+    document.getElementById('shop-bal').textContent=State.coins;
+    document.getElementById('shop-items').innerHTML=`
+      <div class="shop-item${State.coins<10?' si-dis':''}" onclick="Shop.buyHint()">
+        <span class="sh-emoji">💡</span><div class="sh-info"><div class="sh-name">تلميح</div><div class="sh-desc">اكشف تلميحاً للسؤال الحالي</div></div><div class="sh-price">10 🪙</div></div>
+      <div class="shop-item${State.coins<25?' si-dis':''}" onclick="Shop.buySkip()">
+        <span class="sh-emoji">⏩</span><div class="sh-info"><div class="sh-name">تخطَّ السؤال</div><div class="sh-desc">انتقل للسؤال التالي</div></div><div class="sh-price">25 🪙</div></div>
+      ${mode==='timed'?`<div class="shop-item${State.coins<20?' si-dis':''}" onclick="Shop.buyFreeze()">
+        <span class="sh-emoji">❄️</span><div class="sh-info"><div class="sh-name">تجميد الوقت</div><div class="sh-desc">أضف ١٥ ثانية للمؤقِّت</div></div><div class="sh-price">20 🪙</div></div>`:''}`;
+    document.getElementById('shop-ov').classList.add('show');
+  },
+  refreshWelcome(){
+    const d=State.fullData();const el=document.getElementById('welcome-status');const btn=document.getElementById('btn-welcome-main');
+    if(d.completedGovs.length>0){const{c}=Gam.lvl(d.xp);el.innerHTML=`<span style="color:var(--gold)">تقدُّم محفوظ: ${d.completedGovs.length}/${GOVERNORATES.length} محافظة</span> | ${c.icon} ${c.title} | ⭐ ${d.score}`;if(btn)btn.textContent='استمر في الرِّحلة ▶';}
+    else{el.textContent='ابدأ رحلتك مع الأسرة النَّحوية العُمانية!';if(btn)btn.textContent='ابدأ الرِّحلة 🚀';}
+  }
+};
+
+// ════════════════════════════════════
+// ⑧ SHOP
+// ════════════════════════════════════
+const Shop={
+  buyHint(){
+    if(State.answered)return;
+    if(!State.spendCoins(10)){Audio.warn();alert('لا تملك عملاتٍ كافية! (تحتاج ١٠ 🪙)');return;}
+    document.getElementById('shop-ov').classList.remove('show');
+    Audio.hint();State.save();UI.hud();
+    const q=State.curQ;const fb=document.getElementById('feedback-box');
+    if(fb){fb.className='fb-box fb-hint';fb.innerHTML=`<span class="fb-icon">💡</span>${q.hint}`;}
+    const hb=document.getElementById('hint-btn');if(hb)hb.style.display='none';
+  },
+  buySkip(){
+    if(State.answered)return;
+    if(!State.spendCoins(25)){Audio.warn();alert('لا تملك عملاتٍ كافية! (تحتاج ٢٥ 🪙)');return;}
+    document.getElementById('shop-ov').classList.remove('show');
+    Audio.skip();State.markAnswer(false);State.resetStreak();State.save();
+    nextQuestion();
+  },
+  buyFreeze(){
+    if(!State.spendCoins(20)){Audio.warn();alert('لا تملك عملاتٍ كافية! (تحتاج ٢٠ 🪙)');return;}
+    document.getElementById('shop-ov').classList.remove('show');
+    Audio.freeze();State.freezeTimer(15);State.save();UI.hud();
+    const tn=document.getElementById('timer-num');if(tn){tn.style.color='#5DADE2';setTimeout(()=>{tn.style.color='';},15000);}
+  }
+};
+
+// ════════════════════════════════════
+// ⑨ MAP ZOOM
+// ════════════════════════════════════
+let _zAF=null,_zSp=null,_zLb=null;
+function cancelZoom(){
+  if(_zAF){cancelAnimationFrame(_zAF);_zAF=null;}
+  if(_zSp){try{_zSp.remove();}catch(e){}_zSp=null;}
+  if(_zLb){try{_zLb.remove();}catch(e){}_zLb=null;}
+  const sv=document.getElementById('oman-svg');if(sv)sv.setAttribute('viewBox','-656 0 1178 1520');
+}
+function zoomToNext(){
+  const svg=document.getElementById('oman-svg');if(!svg)return;
+  cancelZoom();
+  const next=GOVERNORATES.find((g,i)=>!State.completedGovs.includes(g.id)&&!isLocked(g,i));
+  if(!next)return;
+  const F={x:-656,y:0,w:1178,h:1520},ZW=320,ZH=420;
+  const Z={x:next.mx-ZW/2,y:next.my-ZH/2,w:ZW,h:ZH};
+  const tg=svg.querySelector(`g[data-id="${next.id}"]`);
+  if(tg){_zSp=document.createElementNS('http://www.w3.org/2000/svg','circle');_zSp.setAttribute('cx',next.mx);_zSp.setAttribute('cy',next.my);_zSp.setAttribute('r',0);_zSp.setAttribute('fill','rgba(201,168,76,.18)');_zSp.setAttribute('stroke','#C9A84C');_zSp.setAttribute('stroke-width','6');_zSp.setAttribute('pointer-events','none');tg.insertBefore(_zSp,tg.firstChild);}
+  const sp=_zSp;
+  _zLb=document.createElementNS('http://www.w3.org/2000/svg','g');_zLb.setAttribute('pointer-events','none');
+  const bg=document.createElementNS('http://www.w3.org/2000/svg','rect');bg.setAttribute('x',next.mx-110);bg.setAttribute('y',next.my+70);bg.setAttribute('width',225);bg.setAttribute('height',62);bg.setAttribute('rx',16);bg.setAttribute('fill','rgba(13,27,42,.85)');bg.setAttribute('stroke','#C9A84C');bg.setAttribute('stroke-width','4');
+  const lt=document.createElementNS('http://www.w3.org/2000/svg','text');lt.setAttribute('x',next.mx);lt.setAttribute('y',next.my+112);lt.setAttribute('text-anchor','middle');lt.setAttribute('font-size','28');lt.setAttribute('font-family','Cairo,sans-serif');lt.setAttribute('fill','#C9A84C');lt.textContent='وجهتك التالية 📍';
+  _zLb.appendChild(bg);_zLb.appendChild(lt);_zLb.style.opacity='0';svg.appendChild(_zLb);
+  const lb=_zLb;
+  const ease=t=>t<.5?2*t*t:-1+(4-2*t)*t,lerp=(a,b,t)=>a+(b-a)*t,setVB=v=>svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
+  const PI=800,PH=1200,PO=700,TOT=PI+PH+PO,st=performance.now();
+  function tick(now){
+    const el=now-st;if(el>=TOT){setVB(F);sp&&sp.remove();lb.remove();_zAF=null;return;}
+    let vb,r=0,op=0;
+    if(el<PI){const t=ease(el/PI);vb={x:lerp(F.x,Z.x,t),y:lerp(F.y,Z.y,t),w:lerp(F.w,Z.w,t),h:lerp(F.h,Z.h,t)};r=lerp(0,110,Math.min(1,t/.6));op=lerp(0,1,Math.max(0,(t-.6)/.4));}
+    else if(el<PI+PH){vb={...Z};r=110;op=1;}
+    else{const t=ease((el-PI-PH)/PO);vb={x:lerp(Z.x,F.x,t),y:lerp(Z.y,F.y,t),w:lerp(Z.w,F.w,t),h:lerp(Z.h,F.h,t)};r=lerp(110,0,t);op=lerp(1,0,t);}
+    setVB(vb);if(sp)sp.setAttribute('r',r);lb.style.opacity=op;_zAF=requestAnimationFrame(tick);
+  }
+  _zAF=requestAnimationFrame(tick);
+}
+
+// ════════════════════════════════════
+// ⑩ NAVIGATION
+// ════════════════════════════════════
+function goTo(id){
+  cancelZoom();State.stopTimer();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('hud').style.display=id==='screen-game'?'flex':'none';
+  if(id==='screen-map')renderMap();
+  if(id==='screen-end')renderEnd();
+  if(id==='screen-welcome')UI.refreshWelcome();
+}
+
+// ════════════════════════════════════
+// ⑪ MAP RENDER
+// ════════════════════════════════════
+function isLocked(g,i){return i>0&&!State.completedGovs.includes(GOVERNORATES[i-1].id);}
+const dL=d=>({easy:'سهل',medium:'متوسِّط',hard:'صعب'}[d]||d);
+const dC=d=>({easy:'d-easy',medium:'d-med',hard:'d-hard'}[d]||'d-easy');
+
+function renderMap(){
+  const list=document.getElementById('journey-list');if(!list)return;
+  list.innerHTML='';
+  GOVERNORATES.forEach((g,i)=>{
+    const done=State.completedGovs.includes(g.id),locked=isLocked(g,i);
+    const n=Math.min(Settings.qCount,g.questions.length);
+    const div=document.createElement('div');
+    div.className='j-stop'+(locked?' j-locked':'')+(done?' j-done':'');
+    if(locked){
+      // Mystery — hide all identity
+      div.innerHTML=`
+        <div class="j-emoji" style="filter:blur(2px);opacity:.35">🔒</div>
+        <div class="j-info">
+          <div class="j-name" style="color:rgba(245,230,200,.25);letter-spacing:4px">??? ??? ???</div>
+          <div class="j-sub" style="opacity:.25">أكمل المحافظة السابقة لاكتشاف هذه المنطقة</div>
+          <div class="j-meta" style="opacity:.25">محافظة ${i+1} من ${GOVERNORATES.length}</div>
+        </div>
+        <div><span style="opacity:.25;font-size:1.2rem">🔒</span></div>`;
+    } else {
+      div.innerHTML=`<div class="j-emoji">${g.emoji}</div><div class="j-info"><div class="j-name">محافظة ${g.name}</div><div class="j-sub">${g.fact}</div><div class="j-meta">${done?'✅ مكتملة':`${n} أسئلة | ${dL(g.questions[0].diff)}`}</div></div><div>${done?`<span style="font-size:1.4rem">${g.badge}</span>`:'<span style="font-size:.8rem;color:var(--teal-light);font-weight:700">▶ العب</span>'}</div>`;
+      div.addEventListener('click',()=>{Audio.nav();startGov(g);});
+    }
+    list.appendChild(div);
+  });
+  const pG=document.getElementById('map-paths'),mG=document.getElementById('map-markers');
+  if(!pG||!mG)return;pG.innerHTML='';mG.innerHTML='';
+
+  // Path lines — only draw between revealed regions
+  for(let i=0;i<GOVERNORATES.length-1;i++){
+    const a=GOVERNORATES[i],b=GOVERNORATES[i+1];
+    const aDone=State.completedGovs.includes(a.id);
+    const bRevealed=!isLocked(b,i+1);
+    if(!aDone&&!bRevealed) continue; // both locked — hide line entirely
+    const done=State.completedGovs.includes(a.id)&&State.completedGovs.includes(b.id);
+    const ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1',a.mx);ln.setAttribute('y1',a.my);ln.setAttribute('x2',b.mx);ln.setAttribute('y2',b.my);ln.setAttribute('class',done?'path-done':'path-lock');pG.appendChild(ln);
+  }
+
+  GOVERNORATES.forEach((g,i)=>{
+    const done=State.completedGovs.includes(g.id),locked=isLocked(g,i);
+    const grp=document.createElementNS('http://www.w3.org/2000/svg','g');
+    grp.setAttribute('data-id',g.id);
+
+    if(locked){
+      // Locked: anonymous gray "?" — no name, no identity
+      const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx',g.mx);dot.setAttribute('cy',g.my);dot.setAttribute('r',28);
+      dot.setAttribute('fill','rgba(30,40,55,0.6)');dot.setAttribute('stroke','rgba(255,255,255,.12)');dot.setAttribute('stroke-width','6');
+      grp.appendChild(dot);
+      const qm=document.createElementNS('http://www.w3.org/2000/svg','text');
+      qm.setAttribute('x',g.mx);qm.setAttribute('y',g.my+10);qm.setAttribute('text-anchor','middle');
+      qm.setAttribute('font-size','30');qm.setAttribute('fill','rgba(255,255,255,.15)');qm.setAttribute('font-family','Cairo,sans-serif');
+      qm.textContent='?';grp.appendChild(qm);
+    } else {
+      const st=done?'s-done':'s-open';
+      grp.setAttribute('class',`gov-marker ${st}`);
+      grp.style.cursor='pointer';
+      grp.addEventListener('click',()=>{Audio.nav();startGov(g);});
+      if(!done){const p=document.createElementNS('http://www.w3.org/2000/svg','circle');p.setAttribute('cx',g.mx);p.setAttribute('cy',g.my);p.setAttribute('r',60);p.setAttribute('class','pulse');grp.appendChild(p);}
+      const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx',g.mx);dot.setAttribute('cy',g.my);dot.setAttribute('r',done?48:36);dot.setAttribute('class','dot');dot.setAttribute('stroke-width','8');grp.appendChild(dot);
+      if(done){const ck=document.createElementNS('http://www.w3.org/2000/svg','text');ck.setAttribute('x',g.mx);ck.setAttribute('y',g.my+16);ck.setAttribute('text-anchor','middle');ck.setAttribute('font-size','44');ck.setAttribute('fill','#0D1B2A');ck.setAttribute('font-weight','bold');ck.textContent='✓';grp.appendChild(ck);}
+      const lx=g.mx>300?g.mx-60:g.mx<-100?g.mx+60:g.mx,ly=g.my<100?g.my+90:g.my-60,anc=g.mx>300?'end':g.mx<-100?'start':'middle';
+      const lb=document.createElementNS('http://www.w3.org/2000/svg','text');lb.setAttribute('x',lx);lb.setAttribute('y',ly);lb.setAttribute('text-anchor',anc);lb.setAttribute('font-size','58');lb.setAttribute('font-family','Cairo,sans-serif');lb.setAttribute('font-weight','700');lb.setAttribute('fill',done?'#C9A84C':'#F5E6C8');lb.textContent=g.name;grp.appendChild(lb);
+    }
+    mG.appendChild(grp);
+  });
+  setTimeout(()=>zoomToNext(),400);
+}
+
+// ════════════════════════════════════
+// ⑫ GAME LOGIC
+// ════════════════════════════════════
+function startGov(g){State.initGov(g);document.getElementById('hud').style.display='flex';goTo('screen-game');renderQuestion();}
+
+function renderQuestion(){
+  const g=State.gov,q=State.curQ;State.startQTimer();
+  const total=GOVERNORATES.length,done=State.completedGovs.length,pct=Math.round(done/total*100);
+  const xpBar=Gam.xpBar(State.xp);
+  const isPrac=Settings.mode==='practice',isTimed=Settings.mode==='timed';
+  const xpR=Gam.calcXP(q,45);
+
+  const sentHTML=q.s.map(w=>w===q.tgt?`<span class="word-hl" id="target-word">${w}</span>`:`<span class="word-plain">${w}</span>`).join('');
+
+  const timerHTML=isTimed?`<div class="timer-wrap" id="timer-wrap"><div class="timer-track"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div><div class="timer-num" id="timer-num">45</div></div>`:'';
+
+  // Key logic: timed mode = NO تحقق button (auto-submit on role click)
+  const checkHTML=isTimed?'':`<button class="btn-primary" id="check-btn" onclick="Audio.click();checkAnswer()" style="display:none">✔ تحقَّق</button>`;
+
+  const hintLabel=isPrac?'💡 تلميح (مجاني)':'💡 تلميح (١٠🪙)';
+
+  document.getElementById('game-content').innerHTML=`
+    <div style="width:100%;max-width:600px;margin:0 auto">
+      <div class="prog-wrap">
+        <div class="prog-lbl"><span>التَّقدُّم في الرِّحلة</span><span>${done}/${total} (${pct}%)</span></div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="prog-wrap" style="margin-bottom:8px">
+        <div class="prog-lbl"><span>${xpBar.icon} ${xpBar.name}</span><span>${xpBar.label}</span></div>
+        <div class="xp-track"><div class="xp-fill" style="width:${xpBar.pct}%"></div></div>
+      </div>
+      <div class="gov-banner">
+        <span class="gov-emoji">${g.emoji}</span>
+        <div class="gov-name">محافظة ${g.name}</div>
+        <div class="gov-fact">${g.fact}</div>
+        ${State.qIdx===0&&g.storyIntro?`<div class="gov-intro">${g.storyIntro}</div>`:''}
+      </div>
+      ${timerHTML}
+      <!-- Session mastery progress -->
+      ${(()=>{
+        const need=State.passThreshold,got=State.sessionCorrect,total=State.queue.length;
+        const pct=Math.min(100,Math.round(got/need*100));
+        const isPrac=Settings.mode==='practice';
+        if(isPrac) return '';
+        const bars=Array.from({length:need},(_,k)=>`<div style="flex:1;height:8px;border-radius:4px;background:${k<got?'var(--green)':'rgba(255,255,255,.1)'};transition:background .3s"></div>`).join('');
+        return `<div style="width:100%;max-width:600px;margin:0 auto 10px">
+          <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--sand);opacity:.7;margin-bottom:4px">
+            <span>✅ إجابات صحيحة: <strong style="color:var(--green)">${got}</strong> / <strong>${need}</strong> مطلوب للاجتياز</span>
+            <span style="color:var(--sand);opacity:.5">سؤال ${State.qIdx+1}/${total}</span>
+          </div>
+          <div style="display:flex;gap:3px">${bars}</div>
+        </div>`;
+      })()}
+      ${isPrac?`<div class="fb-box fb-practice" style="display:block;margin-bottom:10px"><span class="fb-icon">📚</span>وضع التَّدريب — اختر إجابتك وستظهر التَّفسيرات!</div>`:''}
+      <div class="q-meta">
+        <span class="diff-badge ${dC(q.diff)}">${dL(q.diff)}</span>
+        ${xpR>0?`<span class="xp-badge">+${xpR} XP</span>`:'<span class="xp-badge">تدريب</span>'}
+        <span class="q-counter">سؤال ${State.qIdx+1} من ${State.queue.length}</span>
+        ${isTimed?'<span class="diff-badge d-hard">⚡ اختر مباشرةً</span>':''}
+      </div>
+      <div class="sentence-box">
+        <div class="sentence-q">في الأسرة النَّحويَّة الآتية: ما دورُ الكلمة المُضاءة؟</div>
+        <div class="sentence-words">${sentHTML}</div>
+      </div>
+      <div class="roles-lbl">اختر الدَّور الصَّحيح:</div>
+      <div class="roles-grid" id="roles-grid">
+        ${ROLES.map(r=>`<button class="role-btn" id="role-${r.id}" onclick="selectRole('${r.id}',this)"><span class="re">${r.emoji}</span><div class="rn">${r.name}</div><div class="rt">${r.term}</div></button>`).join('')}
+      </div>
+      <div class="fb-box" id="feedback-box"></div>
+      <div class="action-row">
+        <button class="btn-secondary" id="hint-btn" onclick="${isPrac?'Audio.hint();doHint()':'Audio.hint();doHint()'}">${hintLabel}</button>
+        <button class="btn-secondary" id="shop-btn" onclick="UI.openShop()">🏪 المتجر</button>
+        ${checkHTML}
+        <button class="btn-primary" id="next-btn" onclick="Audio.nav();nextQuestion()" style="display:none">التَّالي →</button>
+      </div>
+    </div>`;
+
+  UI.hud();
+  if(isTimed)State.startTimer(45,updateTimer,timeExpired);
+}
+
+function updateTimer(sec){
+  const fill=document.getElementById('timer-fill'),num=document.getElementById('timer-num');
+  if(!fill||!num)return;fill.style.width=`${sec/45*100}%`;num.textContent=sec;
+  if(sec<=10){fill.classList.add('warn');num.classList.add('warn');}
+}
+function timeExpired(){
+  if(State.answered)return;Audio.timeout();State.setAnswered();State.markAnswer(false);State.resetStreak();State.addScore(-2);
+  const q=State.curQ;
+  document.querySelectorAll('.role-btn').forEach(b=>{b.disabled=true;if(b.id===`role-${q.role}`)b.classList.add('r-correct');});
+  const fb=document.getElementById('feedback-box');
+  if(fb){fb.className='fb-box fb-wrong';fb.innerHTML=`<span class="fb-icon">⏰</span>انتهى الوقت! ${q.expl}<div class="fb-rule">📖 ${q.rule}</div>`;}
+  document.getElementById('hint-btn').style.display='none';
+  document.getElementById('shop-btn').style.display='none';
+  document.getElementById('next-btn').style.display='inline-block';
+  UI.hud();State.save();
+}
+
+function selectRole(roleId,btn){
+  if(State.answered)return;
+  Audio.select();
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');State.setRole(roleId);
+  if(Settings.mode==='timed'){
+    // TIMED: immediate auto-submit, no تحقق button
+    checkAnswer();
+  } else {
+    // Normal/Practice: show تحقق button
+    const cb=document.getElementById('check-btn');if(cb)cb.style.display='inline-block';
+  }
+}
+
+function checkAnswer(){
+  if(State.answered)return;State.stopTimer();State.setAnswered();
+  const q=State.curQ;const correct=State.selRole===q.role;
+  const isSpeed=Settings.mode==='timed'&&State.elapsedSec()<10;
+  const tw=document.getElementById('target-word');if(tw)tw.classList.add(correct?'w-correct':'w-wrong');
+  document.querySelectorAll('.role-btn').forEach(b=>{
+    b.disabled=true;const rid=b.id.replace('role-','');
+    if(rid===q.role)b.classList.add('r-correct');
+    else if(rid===State.selRole&&!correct)b.classList.add('r-wrong');
+  });
+  const fb=document.getElementById('feedback-box');
+  if(correct){
+    const xpE=Gam.calcXP(q,State.timerSec);const pXP=State.addXP(xpE);
+    State.addScore(10);State.addCoins(5);State.incStreak();State.markAnswer(true);
+    Audio.correct();if(State.streak===5||State.streak===10)setTimeout(()=>Audio.streak(),300);
+    const st=State.streak>=5?` 🔥 سلسلة ×${State.streak}!`:'';
+    fb.className='fb-box fb-correct';
+    fb.innerHTML=`<span class="fb-icon">✅</span>أحسنتَ! ${q.expl}${st}<div class="fb-rule">📖 ${q.rule}</div>${xpE>0?`<div class="fb-xp">+${xpE} XP${isSpeed?' ⚡ مكافأة السُّرعة!':''}</div>`:''}`;
+    UI.checkLevelUp(pXP,State.xp);
+  } else {
+    State.resetStreak();State.addScore(-2);State.markAnswer(false);Audio.wrong();
+    fb.className='fb-box fb-wrong';fb.innerHTML=`<span class="fb-icon">❌</span>الإجابة الصَّحيحة: ${q.expl}<div class="fb-rule">📖 ${q.rule}</div>`;
+  }
+  if(Settings.mode==='practice'&&correct)fb.innerHTML+=`<div style="margin-top:8px;padding:8px;background:rgba(155,89,182,.1);border-radius:8px;font-size:.78rem;color:#D7BDE2">💡 ${q.hint}</div>`;
+  document.getElementById('hint-btn').style.display='none';
+  document.getElementById('shop-btn').style.display='none';
+  const cb=document.getElementById('check-btn');if(cb)cb.style.display='none';
+  document.getElementById('next-btn').style.display='inline-block';
+  UI.hud();State.save();setTimeout(()=>UI.checkAch(),800);
+}
+
+function doHint(){
+  if(State.answered)return;
+  if(Settings.mode!=='practice'){if(!State.spendCoins(10)){Audio.warn();alert('لا تملك عملاتٍ كافية! (تحتاج ١٠ 🪙)');return;}State.save();UI.hud();}
+  const q=State.curQ;const fb=document.getElementById('feedback-box');
+  fb.className='fb-box fb-hint';fb.innerHTML=`<span class="fb-icon">💡</span>${q.hint}`;
+  document.getElementById('hint-btn').style.display='none';
+}
+
+function nextQuestion(){
+  State.nextQ();
+  if(State.qIdx<State.queue.length){
+    renderQuestion();
+  } else {
+    // Check mastery threshold (not required in practice mode)
+    const isPrac=Settings.mode==='practice';
+    const got=State.sessionCorrect, need=State.passThreshold;
+    if(isPrac||got>=need){
+      finishGov();
+    } else {
+      showRetry(got,need);
+    }
+  }
+}
+
+function showRetry(got,need){
+  const g=State.gov;
+  Audio.wrong();
+  const pct=Math.round(got/State.queue.length*100);
+  const bars=Array.from({length:State.queue.length},(_,k)=>
+    `<div style="flex:1;height:10px;border-radius:4px;background:${k<got?'var(--green)':'rgba(255,255,255,.1)'}"></div>`
+  ).join('');
+  document.getElementById('game-content').innerHTML=`
+    <div style="text-align:center;max-width:480px;margin:0 auto">
+      <div style="font-size:3.5rem;margin-bottom:10px">😓</div>
+      <h2 style="font-family:'Amiri',serif;color:var(--red);font-size:1.6rem;margin-bottom:8px">لم تجتز المحافظة!</h2>
+      <div class="divider"></div>
+      <p style="color:var(--sand);font-size:.9rem;opacity:.85;margin:14px 0;line-height:2">
+        أجبتَ صحيحاً على
+        <strong style="color:var(--gold-light);font-size:1.1rem">${got}</strong>
+        من <strong>${State.queue.length}</strong> سؤال
+        <br>
+        تحتاج على الأقل <strong style="color:var(--green)">${need}</strong> إجابة صحيحة لفتح المحافظة
+      </p>
+      <div style="display:flex;gap:4px;margin:16px auto;max-width:320px">${bars}</div>
+      <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.82rem;color:var(--sand-dark);line-height:1.8">
+        💡 راجع قواعد الأسرة النَّحوية:<br>
+        <span style="color:var(--gold)">👨 الزَّوج</span> = المسند إليه &nbsp;|&nbsp;
+        <span style="color:var(--gold)">👩 الزَّوجة</span> = المسند<br>
+        <span style="color:var(--gold)">👶 الأبناء</span> = الفضلات &nbsp;|&nbsp;
+        <span style="color:var(--gold)">🎪 الضّيوف</span> = التَّوابع &nbsp;|&nbsp;
+        <span style="color:var(--gold)">🔧 الخَدَم</span> = الحروف
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="Audio.nav();startGov(State.gov)">🔄 أعِد المحاولة</button>
+        <button class="btn-secondary" onclick="Audio.nav();goTo('screen-map')">🗺️ الخريطة</button>
+      </div>
+    </div>`;
+  document.getElementById('hud').style.display='none';
+}
+
+function finishGov(){
+  const g=State.gov;
+  State.completeGov(g.id,{id:g.id,badge:g.badge,name:g.badgeName,gov:g.name});
+  const allDone=State.completedGovs.length===GOVERNORATES.length;
+  const bonus=25;State.addXP(bonus);State.addCoins(20);State.save();
+  const newA=Gam.checkAch(State.fullData());newA.forEach((a,i)=>setTimeout(()=>UI.showAch(a),i*1000+700));if(newA.length)State.save();
+
+  // Find the next newly-unlocked region to announce
+  const nextIdx=GOVERNORATES.findIndex((gov,i)=>!State.completedGovs.includes(gov.id)&&!isLocked(gov,i));
+  const nextGov=nextIdx>=0?GOVERNORATES[nextIdx]:null;
+
+  document.getElementById('game-content').innerHTML=`
+    <div style="text-align:center;max-width:480px;margin:0 auto">
+      <div class="badge-earned">${g.badge}</div>
+      <h2 style="font-family:'Amiri',serif;color:var(--gold);font-size:1.7rem;margin:14px 0 8px">أتممتَ محافظة ${g.name}! 🎉</h2>
+      <div class="divider"></div>
+      <p style="color:var(--sand);font-size:.88rem;opacity:.85;margin:10px 0;line-height:1.85">
+        حصلت على <strong style="color:var(--gold)">${g.badgeName}</strong><br>
+        نقاطك: <strong style="color:var(--gold-light)">${State.score} ⭐</strong> |
+        <span style="color:#D7BDE2">+${bonus} XP</span> |
+        <span style="color:var(--coin)">+20 🪙</span>
+      </p>
+      ${State.streak>0?`<p style="color:var(--streak);font-weight:700;font-size:.9rem;margin-bottom:8px">🔥 سلسلة نجاح: ${State.streak} إجابة متتالية!</p>`:''}
+      ${nextGov&&!allDone?`
+        <div style="background:rgba(42,157,175,.12);border:1px solid rgba(42,157,175,.3);border-radius:14px;padding:12px;margin:10px 0;font-size:.85rem;color:var(--teal-light)">
+          🔓 اكتشفت منطقةً جديدة: <strong style="color:var(--gold)">${nextGov.emoji} محافظة ${nextGov.name}</strong>
+        </div>`:''}
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+        ${allDone?`<button class="btn-primary" onclick="Audio.nav();goTo('screen-end')">🏆 النتائج النِّهائيَّة</button>`:`<button class="btn-primary" onclick="Audio.nav();goTo('screen-map')">🗺️ محافظة أخرى</button>`}
+      </div>
+    </div>`;
+  Audio.achieve();document.getElementById('hud').style.display='none';
+}
+
+// ════════════════════════════════════
+// ⑬ END SCREEN
+// ════════════════════════════════════
+function renderEnd(){
+  document.getElementById('end-score').textContent=State.score;
+  const pct=State.totalAnswered>0?Math.round(State.totalCorrect/State.totalAnswered*100):0;
+  const msgs=['📚 راجع الأسرة النَّحوية وأعِد المحاولة!','👍 جيِّد جدًّا! معرفتك في تطوُّر.','🌟 ممتاز! أنتَ متمكِّن من النَّحو!'];
+  document.getElementById('end-msg').textContent=msgs[pct>=80?2:pct>=60?1:0];
+  const{c}=Gam.lvl(State.xp);
+  document.getElementById('end-xp').innerHTML=`<div class="level-chip">${c.icon} ${c.title} — ${State.xp} XP</div><div style="font-size:.78rem;color:var(--sand);opacity:.7;margin-top:3px">نسبة الصَّحة: ${pct}% | 🔥 أعلى سلسلة: ${State.fullData().maxStreak}</div>`;
+  const el=document.getElementById('end-badges');
+  el.innerHTML=State.earnedBadges.map((b,i)=>`<div class="badge-item" style="animation-delay:${i*.1}s"><span class="bi-em">${b.badge}</span><div class="bi-name">${b.name}</div><div class="bi-type">${b.gov}</div></div>`).join('');
+  el.innerHTML+=State.unlockedAch.map(id=>{const a=ACHIEVEMENTS.find(x=>x.id===id);return a?`<div class="badge-item"><span class="bi-em">${a.badge}</span><div class="bi-name">${a.name}</div><div class="bi-type" style="color:var(--xp)">إنجاز</div></div>`:''}).join('');
+}
+
+// ════════════════════════════════════
+// ⑭ RESET + INIT
+// ════════════════════════════════════
+function resetGame(){State.reset();Storage.reset();}
+
+(function init(){
+  if(!Settings.sound)Audio.setMuted(true);
+  Settings.syncUI();UI.refreshWelcome();
+  console.log('الأسرة النَّحوية العُمانية v4 ✅');
+})();
+</script>
+</body>
+</html>
