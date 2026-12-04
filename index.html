@@ -252,6 +252,26 @@ html{scrollbar-width:none;-ms-overflow-style:none}
   .ach-grid{gap:6px}
   .ac-desc{font-size:.62rem}
 }
+
+/* ══════════ إصلاح تداخل الأزرار الثَّابتة مع المحتوى (الهاتف) ══════════ */
+@media(max-width:640px){
+  /* 100vh على الهاتف أطول من المساحة الظَّاهرة، فنستخدم dvh ونترك الصَّفحة تتمرَّر طبيعيّاً */
+  .screen{min-height:100vh;min-height:100dvh}
+  .scrollable{max-height:none;overflow:visible}
+  /* مساحة إضافيَّة أسفل المحتوى حتى لا يغطِّيه شريط الأزرار العائم */
+  .scrollable,#screen-welcome,#screen-end{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  /* شاشة الأسئلة: مساحة تكفي شريط الأزرار الثَّابت كاملاً */
+  #screen-game{justify-content:flex-start;animation:fadeOnly .4s ease}
+  #screen-game .scrollable{max-height:none;overflow:visible;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  #screen-game .scrollable::after{content:'';display:block;height:1px;flex-shrink:0}
+  /* قائمة المحافظات بلا تمريرٍ داخلي مزدوج */
+  .map-right{max-height:none;overflow:visible;width:100%}
+}
+@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
+
+/* ══════════ فريق العمل ══════════ */
+.credits{margin-top:22px;text-align:center;font-size:.78rem;color:var(--sand);line-height:1.9;opacity:.8;border-top:1px solid rgba(201,168,76,.18);padding-top:10px;max-width:420px;width:100%}
+.credits b{color:var(--gold);font-weight:700}
 </style>
 </head>
 <body>
@@ -384,6 +404,11 @@ html{scrollbar-width:none;-ms-overflow-style:none}
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
     <button class="btn-primary" id="btn-welcome-main" onclick="Audio.nav();goTo('screen-map')">ابدأ الرِّحلة 🚀</button>
     <button class="btn-secondary" onclick="Audio.nav();goTo('screen-family')">📖 الأسرة</button>
+  </div>
+  <div class="credits">
+    <div>المطوِّر: <b>أسامة الرواحي</b></div>
+    <div>فكرة: <b>د. محمد الشيزاوي</b></div>
+    <div>مراجعة وتدقيق: <b>أ. شيخة الصوافي</b></div>
   </div>
 </div>
 
@@ -907,6 +932,7 @@ function goTo(id){
   cancelZoom();State.stopTimer();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
   document.getElementById('hud').style.display=id==='screen-game'?'flex':'none';
   document.body.classList.toggle('in-game',id==='screen-game');
   if(id==='screen-map')renderMap();
